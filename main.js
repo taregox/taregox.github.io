@@ -198,12 +198,12 @@ const cur = { x: mouse.x, y: mouse.y };
 if(fine){
   document.documentElement.classList.add('has-cursor');
   document.addEventListener('pointerover', e => {
-    const card = e.target.closest('.card, [data-zoom], [data-still], .feature-film video');
+    const card = e.target.closest('.card, [data-zoom], [data-still], .feature-film video, .bvs-frame');
     const link = e.target.closest('a, button, .lang');
     cursor.classList.toggle('on-card', !!card);
     cursor.classList.toggle('on-link', !card && !!link);
     const ar = document.documentElement.lang === 'ar';
-    label.textContent = card ? (card.matches('[data-zoom], [data-still]') ? (ar?'كبّر':'View') : (ar?'شاهد':'Watch')) : '';
+    label.textContent = card ? card.matches('.bvs-frame') ? (ar?'حرّك':'Move') : (card.matches('[data-zoom], [data-still]') ? (ar?'كبّر':'View') : (ar?'شاهد':'Watch')) : '';
   });
   document.addEventListener('pointerdown', () => cursor.classList.add('down'));
   document.addEventListener('pointerup', () => cursor.classList.remove('down'));
@@ -354,3 +354,63 @@ document.addEventListener('keydown', e => {
   if(e.key === 'ArrowLeft') openStill(stillAt - 1);
 });
 modal.addEventListener('close', () => modal.classList.remove('photo'));
+
+// ---------- board -> shot: wipe between the animated storyboard and the real shot ----------
+const BVS = [
+  {tc:'0:11', title:{en:'The coffee goes around',ar:'القهوة تدور'},
+   board:{en:'Cups passed down the line, hand to hand.',ar:'الأكواب تنتقل من يد ليد على طول الصف.'},
+   shot:{en:'Shot close on the hands, by the fire.',ar:'صوّرناها قريب على الأيادي، جنب النار.'}},
+  {tc:'0:17', title:{en:'The circle',ar:'الدايرة'},
+   board:{en:'The drone rises over the circle around the fire.',ar:'الدرون يطلع فوق الدايرة حول النار.'},
+   shot:{en:'The real drone take, from the fire up to the full circle (shown 4× faster).',ar:'لقطة الدرون الحقيقية، من النار لين الدايرة كاملة (مسرّعة ٤ مرات).'}},
+  {tc:'0:08', title:{en:'The card slap',ar:'ضربة الورق'},
+   board:{en:'A card slammed down mid-game.',ar:'ورقة تنضرب على الأرض وسط اللعب.'},
+   shot:{en:'On set it became the laugh after it. The reaction played better.',ar:'في التصوير صارت الضحكة اللي بعدها. ردة الفعل كانت أقوى.'}},
+  {tc:'0:15', title:{en:'Father and son',ar:'الأب وولده'},
+   board:{en:'Father and son by the car, fire in front.',ar:'الأب وولده جنب السيارة، والنار قدامهم.'},
+   shot:{en:'Same frame, same fire, same cup.',ar:'نفس الكادر، نفس النار، نفس الكوب.'}},
+];
+{
+  const frameEl = $('#bvsFrame'), vShot = $('#bvsShot'), vBoard = $('#bvsBoard'), list = $('#bvsList');
+  list.innerHTML = BVS.map((s,i) => `
+    <button class="bvs-item" type="button" role="tab" data-bvs="${i}">
+      <img src="media/bvs/sb${i+1}-board.jpg" alt="" loading="lazy">
+      <span class="bvs-txt">
+        <b><i>${pad(i+1)}</i> ${bi(s.title)}</b>
+        <span class="bvs-note"><em>${bi({en:'Board',ar:'البورد'})}</em> ${bi(s.board)}</span>
+        <span class="bvs-note"><em>${bi({en:'Shot',ar:'التصوير'})}</em> ${bi(s.shot)}</span>
+      </span>
+    </button>`).join('');
+  let cur = -1, userAt = 0, visible = false, t0 = performance.now(), sceneStart = 0;
+  function show(i){
+    if(i === cur) return; cur = i; sceneStart = performance.now();
+    list.querySelectorAll('.bvs-item').forEach((b,k) => { b.classList.toggle('on', k===i); b.setAttribute('aria-selected', k===i); });
+    vShot.poster = `media/bvs/sb${i+1}-shot.jpg`; vBoard.poster = `media/bvs/sb${i+1}-board.jpg`;
+    vShot.src = `media/bvs/sb${i+1}-shot.mp4`; vBoard.src = `media/bvs/sb${i+1}-board.mp4`;
+    $('#bvsTc').innerHTML = `${bi({en:'Film',ar:'الفيلم'})} ${BVS[i].tc}`;
+    if(visible && !reduce){ vShot.play().catch(()=>{}); vBoard.play().catch(()=>{}); }
+  }
+  list.addEventListener('click', e => { const b = e.target.closest('[data-bvs]'); if(b){ userAt = performance.now(); show(+b.dataset.bvs); } });
+  const setX = clientX => {
+    const r = frameEl.getBoundingClientRect();
+    frameEl.style.setProperty('--x', Math.min(100, Math.max(0, (clientX - r.left)/r.width*100)).toFixed(2) + '%');
+    userAt = performance.now();
+  };
+  frameEl.addEventListener('pointermove', e => setX(e.clientX));
+  frameEl.addEventListener('pointerdown', e => { setX(e.clientX); frameEl.setPointerCapture(e.pointerId); });
+  frameEl.addEventListener('touchmove', e => { setX(e.touches[0].clientX); e.preventDefault(); }, {passive:false});
+  new IntersectionObserver(([en]) => {
+    visible = en.isIntersecting;
+    [vShot, vBoard].forEach(v => visible && !reduce ? v.play().catch(()=>{}) : v.pause());
+  }, {threshold:.3}).observe(frameEl);
+  show(0);
+  // when nobody is touching it: the divider sweeps on its own and scenes advance
+  (function idle(now){
+    if(visible && now - userAt > 2500 && !reduce){
+      const x = 50 + Math.sin((now - t0)/1100) * 38;
+      frameEl.style.setProperty('--x', x.toFixed(2) + '%');
+      if(now - sceneStart > 7000 && now - userAt > 7000) show((cur + 1) % BVS.length);
+    }
+    requestAnimationFrame(idle);
+  })(performance.now());
+}

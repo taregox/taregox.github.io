@@ -77,6 +77,23 @@
         </div>
       </div>
     </div>
+    <div class="bvs" id="bvs">
+      <div class="bvs-head">
+        <h3 class="sub"><span data-l="en">Board → Shot</span><span data-l="ar">من البورد للتصوير</span></h3>
+        <p class="bvs-intro"><span data-l="en">Every shot was drawn and animated before we got to the desert. Move across the frame to wipe between the board and what we filmed.</span><span data-l="ar">كل لقطة انرسمت وتحركت قبل ما نوصل البر. حرّك على الصورة عشان تقارن بين البورد واللي صوّرناه.</span></p>
+      </div>
+      <div class="bvs-stage">
+        <div class="bvs-frame" id="bvsFrame" style="--x:50%">
+          <video class="bvs-shot" id="bvsShot" muted loop playsinline preload="none"></video>
+          <div class="bvs-boardwrap"><video class="bvs-board" id="bvsBoard" muted loop playsinline preload="none"></video></div>
+          <div class="bvs-handle" aria-hidden="true"><span></span></div>
+          <span class="bvs-tag l"><span data-l="en">Storyboard</span><span data-l="ar">الستوري بورد</span></span>
+          <span class="bvs-tag r" id="bvsTc"></span>
+        </div>
+        <div class="bvs-list" id="bvsList" role="tablist"></div>
+      </div>
+    </div>
+
     <h3 class="sub"><span data-l="en">From the storyboard deck</span><span data-l="ar">من عرض الستوري بورد</span></h3>
     <div class="boards" id="boards-8oz"></div>
   </div>
