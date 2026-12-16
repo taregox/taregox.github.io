@@ -140,3 +140,132 @@ let start = new URLSearchParams(location.search).get('lang');
 try{ start = start || localStorage.getItem('lang'); }catch{}
 setLang(start === 'ar' ? 'ar' : 'en');
 $('#lang').addEventListener('click', () => setLang(document.documentElement.lang === 'ar' ? 'en' : 'ar'));
+
+// ---------- clients marquee ----------
+{
+  const names = ['8OZ Coffee','Diriyah Tea','MyCorner','Ball Press','TNT','Strike'];
+  const row = names.map(n => `<span>${n}</span><i></i>`).join('');
+  $('#track').innerHTML = row + row + row + row;
+}
+
+// ---------- the eye (Tarig's logo, drawn live so it can look around) ----------
+let eyeUid = 0;
+function eyeSVG(){
+  const id = 'eyeclip' + (++eyeUid);
+  return `<svg class="eye" viewBox="0 0 2000 1320" aria-hidden="true" focusable="false">
+    <defs><clipPath id="${id}"><path d="${EYE.clip}"/></clipPath></defs>
+    <g fill="none" stroke="currentColor" stroke-linecap="round">
+      <g clip-path="url(#${id})"><g class="look"><g class="blink">
+        <ellipse class="ln" pathLength="1" cx="1145" cy="590" rx="275" ry="262" stroke-width="17"/>
+        <g class="pupil"><circle class="ln" pathLength="1" cx="1130" cy="630" r="94" stroke-width="17"/></g>
+      </g></g></g>
+      <path class="ln" pathLength="1" d="${EYE.brow}" stroke-width="35"/>
+      ${EYE.lashes.map((d,i) => `<path class="ln lash" style="--i:${i}" pathLength="1" d="${d}" stroke-width="22"/>`).join('')}
+      <path class="ln" pathLength="1" d="${EYE.low}" stroke-width="44"/>
+      <path class="ln" pathLength="1" d="${EYE.lid}" stroke-width="60"/>
+    </g>
+    <g fill="currentColor">${EYE.dots.map(([x,y],i) => `<circle class="dot" style="--i:${i}" cx="${x}" cy="${y}" r="46"/>`).join('')}</g>
+  </svg>`;
+}
+const eyes = [...document.querySelectorAll('[data-eye]')].map(host => {
+  host.insertAdjacentHTML('beforeend', eyeSVG());
+  const svg = host.querySelector('svg');
+  return { host, svg, look: svg.querySelector('.look'), pupil: svg.querySelector('.pupil'),
+           x:0, y:0, px:0, py:0, s:1 };
+});
+function blink(e){
+  e.svg.classList.remove('blinking'); void e.svg.getBoundingClientRect();
+  e.svg.classList.add('blinking');
+}
+eyes.forEach(e => e.svg.addEventListener('animationend', ev => { if(ev.animationName === 'blink') e.svg.classList.remove('blinking'); }));
+// random blinks, so the logo feels alive
+(function schedule(){
+  setTimeout(() => { if(!reduce) eyes.forEach(e => { if(e.host.dataset.eye !== 'intro') blink(e); }); schedule(); }, 3500 + Math.random()*4000);
+})();
+$('.big-eye').addEventListener('click', () => eyes.forEach(blink));
+
+// ---------- pointer tracking ----------
+const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+const mouse = { x: innerWidth/2, y: innerHeight/3, seen:false };
+addEventListener('pointermove', e => { mouse.x = e.clientX; mouse.y = e.clientY; mouse.seen = true; }, {passive:true});
+addEventListener('touchstart', e => { const t=e.touches[0]; mouse.x=t.clientX; mouse.y=t.clientY; mouse.seen=true; }, {passive:true});
+
+// custom cursor
+const cursor = $('.cursor'), ring = $('.cur-ring'), dot = $('.cur-dot'), label = $('.cur-label');
+const cur = { x: mouse.x, y: mouse.y };
+if(fine){
+  document.documentElement.classList.add('has-cursor');
+  document.addEventListener('pointerover', e => {
+    const card = e.target.closest('.card, [data-zoom], .feature-film video');
+    const link = e.target.closest('a, button, .lang');
+    cursor.classList.toggle('on-card', !!card);
+    cursor.classList.toggle('on-link', !card && !!link);
+    const ar = document.documentElement.lang === 'ar';
+    label.textContent = card ? (card.matches('[data-zoom]') ? (ar?'كبّر':'View') : (ar?'شاهد':'Watch')) : '';
+  });
+  document.addEventListener('pointerdown', () => cursor.classList.add('down'));
+  document.addEventListener('pointerup', () => cursor.classList.remove('down'));
+  document.addEventListener('mouseleave', () => cursor.classList.add('gone'));
+  document.addEventListener('mouseenter', () => cursor.classList.remove('gone'));
+}
+
+// card tilt
+if(fine && !reduce){
+  document.querySelectorAll('.card .media').forEach(m => {
+    m.addEventListener('pointermove', e => {
+      const r = m.getBoundingClientRect();
+      const dx = (e.clientX - r.left)/r.width - .5, dy = (e.clientY - r.top)/r.height - .5;
+      m.style.transform = `perspective(900px) rotateY(${dx*7}deg) rotateX(${-dy*7}deg)`;
+      m.style.setProperty('--gx', `${(dx+.5)*100}%`); m.style.setProperty('--gy', `${(dy+.5)*100}%`);
+    });
+    m.addEventListener('pointerleave', () => { m.style.transform = ''; });
+  });
+}
+
+// one animation loop: eyes, cursor, hero parallax
+const heroVid = $('.hero-vid'), heroText = $('#heroText');
+const lerp = (a,b,t) => a + (b-a)*t;
+function frame(){
+  for(const e of eyes){
+    const r = e.svg.getBoundingClientRect();
+    if(r.bottom < 0 || r.top > innerHeight || !r.width) continue;
+    // eye centre in screen space (iris centre is at 1145,600 in the 2000x1320 viewBox)
+    const cx = r.left + r.width*0.5725, cy = r.top + r.height*0.455;
+    const dx = mouse.x - cx, dy = mouse.y - cy, dist = Math.hypot(dx,dy) || 1;
+    const reach = Math.min(1, dist / (r.width*1.2 + 120));
+    const tx = mouse.seen ? dx/dist*reach : 0, ty = mouse.seen ? dy/dist*reach : 0;
+    e.x = lerp(e.x, tx*120, .12); e.y = lerp(e.y, ty*70, .12);
+    e.px = lerp(e.px, tx*55, .15); e.py = lerp(e.py, ty*45, .15);
+    // pupil dilates when you get close
+    const near = Math.max(0, 1 - dist/(r.width*0.8));
+    e.s = lerp(e.s, 1 + near*0.45, .1);
+    e.look.setAttribute('transform', `translate(${e.x.toFixed(1)} ${e.y.toFixed(1)})`);
+    e.pupil.setAttribute('transform', `translate(${e.px.toFixed(1)} ${e.py.toFixed(1)}) translate(1130 630) scale(${e.s.toFixed(3)}) translate(-1130 -630)`);
+  }
+  if(fine){
+    cur.x = lerp(cur.x, mouse.x, .2); cur.y = lerp(cur.y, mouse.y, .2);
+    dot.style.transform = `translate(${mouse.x}px,${mouse.y}px)`;
+    ring.style.transform = `translate(${cur.x}px,${cur.y}px)`;
+  }
+  if(fine && !reduce && scrollY < innerHeight){
+    const nx = mouse.x/innerWidth - .5, ny = mouse.y/innerHeight - .5;
+    heroVid.style.transform = `scale(1.08) translate(${(-nx*18).toFixed(1)}px,${(-ny*12).toFixed(1)}px)`;
+    heroText.style.transform = `translate(${(nx*10).toFixed(1)}px,${(ny*6).toFixed(1)}px)`;
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+// ---------- intro: the eye draws itself, then opens onto the site ----------
+{
+  const intro = $('#intro');
+  let seen = false; try{ seen = sessionStorage.getItem('introSeen') === '1'; }catch{}
+  if(reduce || seen){ intro.remove(); }
+  else {
+    try{ sessionStorage.setItem('introSeen','1'); }catch{}
+    document.documentElement.classList.add('intro-on');
+    const done = () => { intro.classList.add('out'); document.documentElement.classList.remove('intro-on'); setTimeout(() => intro.remove(), 900); };
+    setTimeout(done, 2100);
+    intro.addEventListener('click', done);
+  }
+}

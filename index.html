@@ -9,6 +9,7 @@
 <meta property="og:description" content="From the cultural insight to the finished shoot. Selected work for Saudi brands.">
 <meta property="og:image" content="media/hero.jpg">
 <meta name="theme-color" content="#0f0d0b">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;700&display=swap" rel="stylesheet">
@@ -16,8 +17,11 @@
 </head>
 <body>
 
+<div class="intro" id="intro" aria-hidden="true"><span data-eye="intro"></span></div>
+<div class="cursor" aria-hidden="true"><div class="cur-dot"></div><div class="cur-ring"><span class="cur-label"></span></div></div>
+
 <header class="nav">
-  <a class="logo" href="#top">TARIG<span>.</span></a>
+  <a class="logo" href="#top" aria-label="Tarig, home"><span class="logo-eye" data-eye="nav"></span><span class="logo-name">TARIG</span></a>
   <nav>
     <a href="#work"><span data-l="en">Work</span><span data-l="ar">الأعمال</span></a>
     <a href="#process"><span data-l="en">Process</span><span data-l="ar">طريقتي</span></a>
@@ -32,7 +36,7 @@
 <section class="hero">
   <video class="hero-vid" src="media/hero.mp4" poster="media/hero.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
   <div class="hero-shade"></div>
-  <div class="hero-text">
+  <div class="hero-text" id="heroText">
     <p class="eyebrow"><span data-l="en">Creative Director & Producer · Jeddah / Riyadh</span><span data-l="ar">مدير إبداعي ومنتج · جدة / الرياض</span></p>
     <h1><span data-l="en">I find the truth behind a brand,<br>then I go and shoot it.</span><span data-l="ar">ألاقي الحقيقة ورا البراند،<br>وبعدين أروح أصوّرها.</span></h1>
     <p class="lede"><span data-l="en">Concept, storyboard, casting, locations and the shoot, for Saudi brands that want people to talk, or buy.</span><span data-l="ar">الفكرة، الستوري بورد، الكاستنج، المواقع والتصوير، لبراندات سعودية تبي الناس تتكلم، أو تشتري.</span></p>
@@ -43,8 +47,8 @@
   </div>
 </section>
 
-<section class="clients" aria-label="Clients">
-  <span>8OZ Coffee</span><span>Diriyah Tea</span><span>MyCorner</span><span>Ball Press</span><span>TNT</span><span>Strike</span>
+<section class="clients" aria-label="Clients: 8OZ Coffee, Diriyah Tea, MyCorner, Ball Press, TNT, Strike">
+  <div class="marquee" aria-hidden="true"><div class="track" id="track"></div></div>
 </section>
 
 <section class="feature" id="work">
@@ -114,6 +118,7 @@
 
 <section class="contact" id="contact">
   <div class="wrap">
+    <button class="big-eye" type="button" data-eye="contact" aria-label="Blink"></button>
     <h2><span data-l="en">Let's make something people actually watch.</span><span data-l="ar">خلنا نسوي شي الناس فعلاً تشوفه.</span></h2>
     <div class="contact-links">
       <!-- TODO: replace with real contact details -->
@@ -127,13 +132,14 @@
 
 </main>
 
-<footer class="foot">© 2026 Tarig · FPRINT · بصمة</footer>
+<footer class="foot"><span class="foot-eye" data-eye="foot"></span><span>© 2026 Tarig · FPRINT · بصمة</span></footer>
 
 <dialog id="modal">
   <button class="close" type="button" aria-label="Close">×</button>
   <div id="modal-body"></div>
 </dialog>
 
+<script src="eye-data.js"></script>
 <script src="main.js"></script>
 </body>
 </html>
