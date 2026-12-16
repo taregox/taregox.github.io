@@ -13,13 +13,14 @@ const STEPS = [
 // ratio: v = vertical 9:16, s = square, l = landscape
 const PROJECTS = [
   {
-    id:'diriyah', cover:'diriyah-nd', client:'Diriyah Tea',
+    id:'diriyah', cover:'diriyah-ad', client:'Diriyah Tea',
     tag:{en:'National Day · Opening',ar:'اليوم الوطني · الافتتاح'},
     sum:{en:'A National Day film shot on a majlis set, plus launch films for the tea house.',ar:'فيلم اليوم الوطني في مجلس بنيناه، وأفلام افتتاح لبيت الشاي.'},
     idea:{en:'Build a majlis set inside the tea house and let guests talk about what the day means to them, in their own words.',ar:'نبني مجلس داخل بيت الشاي ونخلي الضيوف يتكلمون عن معنى اليوم بكلامهم.'},
     role:{en:'Concept, hand-drawn storyboard, set, casting, direction, shoot, edit.',ar:'الفكرة، ستوري بورد بخط اليد، الديكور، الكاستنج، الإخراج، التصوير، المونتاج.'},
-    films:[['diriyah-nd','l',{en:'National Day film',ar:'فيلم اليوم الوطني'}],['diriyah-ad','s',{en:'Square ad',ar:'إعلان مربع'}],['diriyah-opening','v',{en:'Opening film',ar:'فيلم الافتتاح'}]],
+    films:[['diriyah-ad','s',{en:'National Day ad',ar:'إعلان اليوم الوطني'}],['diriyah-nd','l',{en:'National Day film',ar:'فيلم اليوم الوطني'}],['diriyah-opening','v',{en:'Opening film',ar:'فيلم الافتتاح'}]],
     boards:['diriyah-1','diriyah-2','diriyah-3','diriyah-4'],
+    bvs:{dir:'media/bvs-diriyah', intro:{en:'The National Day ad was drawn frame by frame before the shoot. Move across the frame to wipe between the board and the final ad.',ar:'إعلان اليوم الوطني انرسم لقطة لقطة قبل التصوير. حرّك على الصورة عشان تقارن بين البورد والإعلان النهائي.'}},
   },
   {
     id:'mycorner', cover:'furniture-food', client:'MyCorner',
@@ -98,10 +99,12 @@ function openProject(id){
       <div><h4>${bi({en:'Idea',ar:'الفكرة'})}</h4><p>${bi(p.idea)}</p></div>
       <div><h4>${bi({en:'My role',ar:'دوري'})}</h4><p>${bi(p.role)}</p></div>
     </div>
+    ${p.bvs?bvsHTML(p.bvs.intro):''}
     ${p.boards?`<h4 class="sub" style="margin:36px 0 14px">${bi({en:'Storyboard sketches',ar:'رسومات الستوري بورد'})}</h4>
       <div class="boards tall">${p.boards.map(b=>`<button type="button" data-zoom="boards/${b}.jpg"><img src="boards/${b}.jpg" alt="Storyboard sketch" loading="lazy"></button>`).join('')}</div>`:''}`;
   modal.showModal();
   body.scrollTop = 0;
+  if(p.bvs) mountBVS(body.querySelector('.bvs'), p.bvs.scenes, p.bvs.dir);
 }
 function openZoom(src){
   modal.classList.remove('photo');
@@ -357,24 +360,65 @@ modal.addEventListener('close', () => modal.classList.remove('photo'));
 
 // ---------- board -> shot: wipe between the animated storyboard and the real shot ----------
 const BVS = [
-  {tc:'0:11', title:{en:'The coffee goes around',ar:'القهوة تدور'},
-   board:{en:'Cups passed down the line, hand to hand.',ar:'الأكواب تنتقل من يد ليد على طول الصف.'},
-   shot:{en:'Shot close on the hands, by the fire.',ar:'صوّرناها قريب على الأيادي، جنب النار.'}},
-  {tc:'0:17', title:{en:'The circle',ar:'الدايرة'},
-   board:{en:'The drone rises over the circle around the fire.',ar:'الدرون يطلع فوق الدايرة حول النار.'},
-   shot:{en:'The real drone take, from the fire up to the full circle (shown 4× faster).',ar:'لقطة الدرون الحقيقية، من النار لين الدايرة كاملة (مسرّعة ٤ مرات).'}},
-  {tc:'0:08', title:{en:'The card slap',ar:'ضربة الورق'},
-   board:{en:'A card slammed down mid-game.',ar:'ورقة تنضرب على الأرض وسط اللعب.'},
-   shot:{en:'On set it became the laugh after it. The reaction played better.',ar:'في التصوير صارت الضحكة اللي بعدها. ردة الفعل كانت أقوى.'}},
-  {tc:'0:15', title:{en:'Father and son',ar:'الأب وولده'},
+  {f:'sb4', tc:'0:15', title:{en:'Father and son',ar:'الأب وولده'},
    board:{en:'Father and son by the car, fire in front.',ar:'الأب وولده جنب السيارة، والنار قدامهم.'},
    shot:{en:'Same frame, same fire, same cup.',ar:'نفس الكادر، نفس النار، نفس الكوب.'}},
+  {f:'sb2', tc:'0:17', title:{en:'The circle',ar:'الدايرة'},
+   board:{en:'The drone rises over the circle around the fire.',ar:'الدرون يطلع فوق الدايرة حول النار.'},
+   shot:{en:'The real drone take, from the fire up to the full circle (shown 4× faster).',ar:'لقطة الدرون الحقيقية، من النار لين الدايرة كاملة (مسرّعة ٤ مرات).'}},
+  {f:'sb1', tc:'0:11', title:{en:'The coffee goes around',ar:'القهوة تدور'},
+   board:{en:'Cups passed down the line, hand to hand.',ar:'الأكواب تنتقل من يد ليد على طول الصف.'},
+   shot:{en:'Shot close on the hands, by the fire.',ar:'صوّرناها قريب على الأيادي، جنب النار.'}},
+  {f:'sb3', tc:'0:08', title:{en:'The card slap',ar:'ضربة الورق'},
+   board:{en:'A card slammed down mid-game.',ar:'ورقة تنضرب على الأرض وسط اللعب.'},
+   shot:{en:'On set it became the laugh after it. The reaction played better.',ar:'في التصوير صارت الضحكة اللي بعدها. ردة الفعل كانت أقوى.'}},
 ];
-{
-  const frameEl = $('#bvsFrame'), vShot = $('#bvsShot'), vBoard = $('#bvsBoard'), list = $('#bvsList');
-  list.innerHTML = BVS.map((s,i) => `
+const BVS_DIRIYAH = [
+  {f:'d01', tc:'0:00', title:{en:'Eyes off the phone',ar:'يرفع راسه من الجوال'},
+   board:{en:'He looks up from his phone and talks to camera. Tilt up.',ar:'يرفع راسه من الجوال ويكلّم الكاميرا. تيلت لفوق.'},
+   shot:{en:'Same table, same tilt, same first line.',ar:'نفس الطاولة، نفس التيلت، نفس أول جملة.'}},
+  {f:'d02', tc:'0:05', title:{en:'The tailor',ar:'الخيّاط'},
+   board:{en:'A tailor with a cup of Diriyah tea. Push in.',ar:'الخيّاط وكوب شاي الدرعية. بوش إن.'},
+   shot:{en:'Shot in a real tailor shop, between the racks.',ar:'صوّرناها في محل خياطة حقيقي، بين الرفوف.'}},
+  {f:'d04', tc:'0:08', title:{en:'At the counter',ar:'عند الكاشير'},
+   board:{en:'A customer at the cashier smiles and drinks.',ar:'الزبون عند الكاشير.. يبتسم ويشرب.'},
+   shot:{en:'Same smile, same sip, same counter.',ar:'نفس الابتسامة، نفس الرشفة، نفس الكاونتر.'}},
+  {f:'d08', tc:'0:16', title:{en:'Cup to camera',ar:'الكوب للكاميرا'},
+   board:{en:'He raises the cup to the camera.',ar:'يرفع الكوب للكاميرا.'},
+   shot:{en:'Through a car window, the drive-thru moment (shown at half speed).',ar:'من شباك السيارة، لحظة الدرايف ثرو (بنص السرعة).'}},
+  {f:'d12', tc:'0:23', title:{en:'The dallah pour',ar:'صبّ القهوة بالدلّة'},
+   board:{en:'Coffee poured from the dallah, cup held out.',ar:'صبّ القهوة بالدلّة والفنجال ممدود.'},
+   shot:{en:'Same pour, same angle, same cup.',ar:'نفس الصبّة، نفس الزاوية، نفس الفنجال.'}},
+  {f:'d14', tc:'0:28', title:{en:'The end card',ar:'الخاتمة'},
+   board:{en:'Rack focus, then “عزنا بطبعنا” and the logos.',ar:'تغبيش، ثم "عزنا بطبعنا" والشعارات.'},
+   shot:{en:'Exactly as drawn.',ar:'زي ما انرسمت بالضبط.'}},
+];
+PROJECTS.find(p => p.id === 'diriyah').bvs.scenes = BVS_DIRIYAH;
+function bvsHTML(intro){
+  return `<div class="bvs">
+    <div class="bvs-head">
+      <h4 class="sub">${bi({en:'Board → Shot',ar:'من البورد للتصوير'})}</h4>
+      <p class="bvs-intro">${bi(intro)}</p>
+    </div>
+    <div class="bvs-stage">
+      <div class="bvs-frame" style="--x:50%">
+        <video class="bvs-shot" muted loop playsinline preload="none"></video>
+        <div class="bvs-boardwrap"><video class="bvs-board" muted loop playsinline preload="none"></video></div>
+        <div class="bvs-handle" aria-hidden="true"><span></span></div>
+        <span class="bvs-tag l">${bi({en:'Storyboard',ar:'الستوري بورد'})}</span>
+        <span class="bvs-tag r"></span>
+      </div>
+      <div class="bvs-list" role="tablist"></div>
+    </div>
+  </div>`;
+}
+// wipe between the storyboard and the real shot; stops itself when its block leaves the page
+function mountBVS(root, scenes, dir){
+  const frameEl = root.querySelector('.bvs-frame'), vShot = root.querySelector('.bvs-shot'),
+        vBoard = root.querySelector('.bvs-board'), list = root.querySelector('.bvs-list'), tc = root.querySelector('.bvs-tag.r');
+  list.innerHTML = scenes.map((s,i) => `
     <button class="bvs-item" type="button" role="tab" data-bvs="${i}">
-      <img src="media/bvs/sb${i+1}-board.jpg" alt="" loading="lazy">
+      <img src="${dir}/${s.f}-board.jpg" alt="" loading="lazy">
       <span class="bvs-txt">
         <b><i>${pad(i+1)}</i> ${bi(s.title)}</b>
         <span class="bvs-note"><em>${bi({en:'Board',ar:'البورد'})}</em> ${bi(s.board)}</span>
@@ -385,9 +429,10 @@ const BVS = [
   function show(i){
     if(i === cur) return; cur = i; sceneStart = performance.now();
     list.querySelectorAll('.bvs-item').forEach((b,k) => { b.classList.toggle('on', k===i); b.setAttribute('aria-selected', k===i); });
-    vShot.poster = `media/bvs/sb${i+1}-shot.jpg`; vBoard.poster = `media/bvs/sb${i+1}-board.jpg`;
-    vShot.src = `media/bvs/sb${i+1}-shot.mp4`; vBoard.src = `media/bvs/sb${i+1}-board.mp4`;
-    $('#bvsTc').innerHTML = `${bi({en:'Film',ar:'الفيلم'})} ${BVS[i].tc}`;
+    const f = `${dir}/${scenes[i].f}`;
+    vShot.poster = `${f}-shot.jpg`; vBoard.poster = `${f}-board.jpg`;
+    vShot.src = `${f}-shot.mp4`; vBoard.src = `${f}-board.mp4`;
+    tc.innerHTML = `${bi({en:'Film',ar:'الفيلم'})} ${scenes[i].tc}`;
     if(visible && !reduce){ vShot.play().catch(()=>{}); vBoard.play().catch(()=>{}); }
   }
   list.addEventListener('click', e => { const b = e.target.closest('[data-bvs]'); if(b){ userAt = performance.now(); show(+b.dataset.bvs); } });
@@ -399,18 +444,20 @@ const BVS = [
   frameEl.addEventListener('pointermove', e => setX(e.clientX));
   frameEl.addEventListener('pointerdown', e => { setX(e.clientX); frameEl.setPointerCapture(e.pointerId); });
   frameEl.addEventListener('touchmove', e => { setX(e.touches[0].clientX); e.preventDefault(); }, {passive:false});
-  new IntersectionObserver(([en]) => {
+  const obs = new IntersectionObserver(([en]) => {
     visible = en.isIntersecting;
     [vShot, vBoard].forEach(v => visible && !reduce ? v.play().catch(()=>{}) : v.pause());
-  }, {threshold:.3}).observe(frameEl);
+  }, {threshold:.3});
+  obs.observe(frameEl);
   show(0);
-  // when nobody is touching it: the divider sweeps on its own and scenes advance
   (function idle(now){
+    if(!frameEl.isConnected){ obs.disconnect(); return; }
     if(visible && now - userAt > 2500 && !reduce){
       const x = 50 + Math.sin((now - t0)/1100) * 38;
       frameEl.style.setProperty('--x', x.toFixed(2) + '%');
-      if(now - sceneStart > 7000 && now - userAt > 7000) show((cur + 1) % BVS.length);
+      if(now - sceneStart > 7000 && now - userAt > 7000) show((cur + 1) % scenes.length);
     }
     requestAnimationFrame(idle);
   })(performance.now());
 }
+mountBVS($('#bvs'), BVS, 'media/bvs');
