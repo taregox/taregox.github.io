@@ -1,0 +1,72 @@
+{
+ "8oz-winter": {
+  "w": 2160,
+  "h": 3840,
+  "dur": 23.0
+ },
+ "8oz-drone-girls": {
+  "w": 1080,
+  "h": 1920,
+  "dur": 7.4
+ },
+ "8oz-drone-boys": {
+  "w": 1080,
+  "h": 1920,
+  "dur": 23.4
+ },
+ "diriyah-ad": {
+  "w": 3840,
+  "h": 3840,
+  "dur": 31.0
+ },
+ "diriyah-nd": {
+  "w": 3840,
+  "h": 2160,
+  "dur": 78.4
+ },
+ "diriyah-opening": {
+  "w": 1080,
+  "h": 1920,
+  "dur": 41.5
+ },
+ "ballpress-founder": {
+  "w": 1920,
+  "h": 1440,
+  "dur": 43.4
+ },
+ "ballpress-kinetic": {
+  "w": 1920,
+  "h": 1440,
+  "dur": 38.0
+ },
+ "tnt": {
+  "w": 1440,
+  "h": 1080,
+  "dur": 34.5
+ },
+ "strike-1": {
+  "w": 1080,
+  "h": 1920,
+  "dur": 26.6
+ },
+ "strike-2": {
+  "w": 3840,
+  "h": 2880,
+  "dur": 19.3
+ },
+ "furniture-tables": {
+  "w": 1920,
+  "h": 1080,
+  "dur": 26.5
+ },
+ "furniture-kidbed": {
+  "w": 3840,
+  "h": 2160,
+  "dur": 44.0
+ },
+ "furniture-food": {
+  "w": 3840,
+  "h": 2160,
+  "dur": 37.1
+ }
+}
