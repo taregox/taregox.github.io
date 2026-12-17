@@ -22,6 +22,14 @@ const PROJECTS = [
     bvs:{dir:'media/bvs-diriyah', intro:{en:'The National Day ad was drawn frame by frame before the shoot. Move across the frame to wipe between the board and the final ad.',ar:'إعلان اليوم الوطني انرسم لقطة لقطة قبل التصوير. حرّك على الصورة عشان تقارن بين البورد والإعلان النهائي.'}},
   },
   {
+    id:'naeemhills', cover:'naeemhills', client:'Rakza · Ibham',
+    tag:{en:'Naeem Hills · Real estate',ar:'نعيم هيلز · عقار'},
+    sum:{en:'A vertical walkthrough for Naeem Hills, a four-unit building by Ibham Real Estate Development, marketed by Rakza.',ar:'جولة عمودية في نعيم هيلز، مبنى من أربع وحدات من إبهام للتطوير العقاري، وتسويق ركزة.'},
+    idea:{en:'One host walks you from the entrance to your own door in a single journey: the smart lock, the private lift, the parcel box, the finished unit. Buyers feel the building before they ever visit.',ar:'مضيف واحد يمشي معك من المدخل لين باب بيتك في رحلة وحدة: القفل الذكي، المصعد الخاص، صندوق الشحنات، والوحدة جاهزة. المشتري يحس بالمبنى قبل ما يزوره.'},
+    role:{en:'Concept, script, direction, shoot.',ar:'الفكرة، النص، الإخراج، التصوير.'},
+    films:[['naeemhills','v',{en:'Walkthrough film',ar:'فيلم الجولة'}]],
+  },
+  {
     id:'mycorner', cover:'furniture-food', client:'MyCorner',
     tag:{en:'Furniture films',ar:'أفلام أثاث'},
     sum:{en:'Handmade tables and kids’ furniture, filmed in real Saudi homes.',ar:'طاولات مصنوعة يدوياً وأثاث أطفال، مصوّرة في بيوت سعودية حقيقية.'},
@@ -147,8 +155,10 @@ $('#lang').addEventListener('click', () => setLang(document.documentElement.lang
 
 // ---------- clients marquee ----------
 {
-  const names = ['8OZ Coffee','Diriyah Tea','MyCorner','Ball Press','TNT','Strike'];
-  const row = names.map(n => `<span>${n}</span><i></i>`).join('');
+  // [name, logo file in logos/ (white, traced from the brand's mark) or none]
+  const clients = [['8OZ Coffee','8oz'],['Thamania','thamania'],['Diriyah Tea'],['Ibham Real Estate','ibham'],['Rakza','rakza'],
+                   ['MyCorner','mycorner'],['Ball Press','ballpress'],['TNT'],['Strike','strike']];
+  const row = clients.map(([n,l]) => `<span class="cl${l?'':' nologo'}">${l?`<img src="logos/${l}.svg" alt="" class="lg-${l}">`:''}<b>${n}</b></span><i></i>`).join('');
   $('#track').innerHTML = row + row + row + row;
 }
 
@@ -460,3 +470,20 @@ function mountBVS(root, scenes, dir){
   })(performance.now());
 }
 mountBVS($('#bvs'), BVS, 'media/bvs');
+
+// ---------- 8OZ: two gathering circles that stack into the 8 ----------
+{
+  const svg = $('.eight');
+  if(svg){
+    const ring = (cy, d) => {
+      const dots = Array.from({length:9}, (_,k) => {
+        const a = k/9*Math.PI*2 - Math.PI/2;
+        return `<circle class="p" cx="${(60+Math.cos(a)*44).toFixed(1)}" cy="${(cy+Math.sin(a)*44).toFixed(1)}" r="4.2" style="transition-delay:${(d+.6+k*.06).toFixed(2)}s"/>`;
+      }).join('');
+      return `<circle class="r" cx="60" cy="${cy}" r="44" pathLength="1" style="transition-delay:${d}s"/>
+              <circle class="f" cx="60" cy="${cy}" r="5" style="transition-delay:${d+.4}s"/>${dots}`;
+    };
+    svg.innerHTML = ring(52, 0) + ring(148, .5);
+    new IntersectionObserver(([en], o) => { if(en.isIntersecting){ svg.classList.add('in'); o.disconnect(); } }, {threshold:.6}).observe(svg);
+  }
+}
