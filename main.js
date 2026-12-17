@@ -156,7 +156,7 @@ $('#lang').addEventListener('click', () => setLang(document.documentElement.lang
 // ---------- clients marquee ----------
 {
   // [name, logo file in logos/ (white, traced from the brand's mark) or none]
-  const clients = [['8OZ Coffee','8oz'],['Thamania','thamania'],['Diriyah Tea'],['Ibham Real Estate','ibham'],['Rakza','rakza'],
+  const clients = [['8OZ Coffee','8oz'],['Thamania','thamania'],['Diriyah Tea','diriyah'],['Ibham Real Estate','ibham'],['Rakza','rakza'],
                    ['MyCorner','mycorner'],['Ball Press','ballpress'],['TNT'],['Strike','strike']];
   const row = clients.map(([n,l]) => `<span class="cl${l?'':' nologo'}">${l?`<img src="logos/${l}.svg" alt="" class="lg-${l}">`:''}<b>${n}</b></span><i></i>`).join('');
   $('#track').innerHTML = row + row + row + row;

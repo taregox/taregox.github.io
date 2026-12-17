@@ -283,3 +283,4 @@ html[lang=ar] .bvs-note em{letter-spacing:0;font-size:13px}
 .eight.in .r{stroke-dashoffset:0}.eight.in .f{opacity:1;transform:none}.eight.in .p{opacity:1}
 .eight-cap{color:var(--sand);font-size:14px;letter-spacing:.06em}
 @media (prefers-reduced-motion:reduce){.eight .r,.eight .f,.eight .p{transition:none}}
+.track img.lg-diriyah{height:56px}
