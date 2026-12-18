@@ -660,3 +660,7 @@ mountDeck($('#deck-diriyah'), BOARDS_DIRIYAH, 'Diriyah Tea storyboard page');
   };
   addEventListener('scroll', upd, {passive:true}); upd();
 }
+
+// deep link: taregox.github.io/#p-ballpress opens that project (used by the PDF portfolio)
+{ const m = location.hash.match(/^#p-([\w-]+)/);
+  if(m) setTimeout(() => openProject(m[1]), document.getElementById('intro') ? 1900 : 0); }
