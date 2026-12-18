@@ -42,7 +42,7 @@ const PROJECTS = [
     sum:{en:'Tactile, close-up padel films: rackets, shoes, the ball, the court.',ar:'أفلام بادل قريبة وملموسة: المضرب، الحذاء، الكورة، الملعب.'},
     idea:{en:'Make the sport feel physical: macro details and low angles instead of wide match coverage.',ar:'نخلي الرياضة تنحس: تفاصيل قريبة وزوايا منخفضة بدل لقطات المباراة الواسعة.'},
     role:{en:'Concept, direction, shoot.',ar:'الفكرة، الإخراج، التصوير.'},
-    films:[['strike-2','l',{en:'4:3 film',ar:'فيلم 4:3'}],['strike-1','v',{en:'Vertical film',ar:'فيلم عمودي'}]],
+    films:[['strike-2','l',{en:'4:3 film',ar:'فيلم 4:3'}],['strike-1','v',{en:'Vertical film',ar:'فيلم عمودي'}],['strike-3','v',{en:'3:4 reel',ar:'ريل 3:4'}]],
   },
   {
     id:'tnt', cover:'tnt', client:'TNT',
