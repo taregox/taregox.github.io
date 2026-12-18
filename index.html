@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
 
@@ -35,7 +35,8 @@
 <main id="top">
 
 <section class="hero">
-  <video class="hero-vid" src="media/hero.mp4?v=4" poster="media/hero.jpg?v=3" autoplay muted loop playsinline aria-hidden="true"></video>
+  <video class="hero-vid" id="heroVid" poster="media/hero.jpg?v=3" autoplay muted loop playsinline aria-hidden="true"></video>
+  <script>{const v=document.getElementById("heroVid");v.src=innerWidth>=900?"media/hero.mp4?v=4":"media/hero-720.mp4?v=1";}</script>
   <div class="hero-shade"></div>
   <div class="hero-text" id="heroText">
     <p class="eyebrow"><span data-l="en">Creative Lead & Producer · Jeddah / Riyadh</span><span data-l="ar">قائد إبداعي ومنتج · جدة / الرياض</span></p>
@@ -50,6 +51,17 @@
 
 <section class="clients" aria-label="Clients: 8OZ Coffee, Thamania, Diriyah Tea, Ibham Real Estate, Rakza, MyCorner, Ball Press, TNT, Strike">
   <div class="marquee" aria-hidden="true"><div class="track" id="track"></div></div>
+</section>
+
+<section class="results" aria-label="Results">
+  <div class="wrap">
+    <div class="stats">
+      <div><b><span data-l="en">120K SAR</span><span data-l="ar">120 ألف ريال</span></b><span data-l="en">in sales for one client, in the ad's launch month</span><span data-l="ar">مبيعات لعميل واحد، في شهر إطلاق الإعلان</span></div>
+      <div><b><span data-l="en">10M</span><span data-l="ar">10 مليون</span></b><span data-l="en">views, mostly organic</span><span data-l="ar">مشاهدة، أغلبها بدون إعلانات</span></div>
+      <div><b><span data-l="en">70K+ SAR</span><span data-l="ar">+70 ألف ريال</span></b><span data-l="en">collected at FPRINT in ~7 months, no paid ads</span><span data-l="ar">حصّلتها بصمة في 7 شهور تقريباً، بدون إعلانات</span></div>
+      <div><b>50+</b><span data-l="en">ideas pitched to 50 brands</span><span data-l="ar">فكرة عرضتها على 50 براند</span></div>
+    </div>
+  </div>
 </section>
 
 <section class="feature" id="work">
@@ -103,14 +115,14 @@
   <div class="wrap">
     <p class="kicker"><span data-l="en">Featured case study</span><span data-l="ar">دراسة حالة</span></p>
     <h2><span data-l="en">Diriyah Tea · "The most Saudi thing you do"</span><span data-l="ar">شاي الدرعية · «أكثر شي سعودي تسويه»</span></h2>
-    <div class="feature-grid sq">
-      <div class="feature-film sq">
-        <video src="media/diriyah-ad.mp4" poster="media/diriyah-ad.jpg" controls playsinline preload="none"></video>
+    <div class="feature-grid wide">
+      <div class="feature-film wide">
+        <video src="media/diriyah-ad-43.mp4" poster="media/diriyah-ad-43.jpg" controls playsinline preload="none"></video>
       </div>
       <div class="feature-copy">
         <dl class="story">
           <dt><span data-l="en">Brief</span><span data-l="ar">البريف</span></dt>
-          <dd><span data-l="en">Saudi National Day 95: tie the day to Diriyah Tea in a 31-second square ad.</span><span data-l="ar">اليوم الوطني 95: نربط اليوم الوطني السعودي بشاي الدرعية في إعلان مربع مدته 31 ثانية.</span></dd>
+          <dd><span data-l="en">Saudi National Day 95: tie the day to Diriyah Tea in a 31-second ad, cut in 4:3 and as a square for social.</span><span data-l="ar">اليوم الوطني 95: نربط اليوم الوطني السعودي بشاي الدرعية في إعلان مدته 31 ثانية، بنسخة 4:3 ونسخة مربعة للسوشال.</span></dd>
           <dt><span data-l="en">Insight</span><span data-l="ar">الملاحظة</span></dt>
           <dd class="big"><span data-l="en">On National Day, Saudis do three things: head out into the crowds, hunt for the offers, or wear green.</span><span data-l="ar">في اليوم الوطني السعوديين يسوّون ٣ أشياء: يطلعون للزحمة، يدوّرون العروض، أو يلبسون أخضر.</span></dd>
           <dt><span data-l="en">Idea</span><span data-l="ar">الفكرة</span></dt>
@@ -121,6 +133,7 @@
         </dl>
         <p class="also"><span data-l="en">Also for Diriyah Tea</span><span data-l="ar">وأيضاً لشاي الدرعية</span></p>
         <div class="also-films">
+          <button type="button" class="also-film s" data-film="diriyah-ad" data-ratio="s"><video src="media/diriyah-ad-loop.mp4" poster="media/diriyah-ad.jpg" muted loop playsinline preload="none" class="autoloop"></video><span><span data-l="en">Square cut for social</span><span data-l="ar">النسخة المربعة للسوشال</span></span></button>
           <button type="button" class="also-film" data-film="diriyah-nd" data-ratio="l"><video src="media/diriyah-nd-loop.mp4" poster="media/diriyah-nd.jpg" muted loop playsinline preload="none" class="autoloop"></video><span><span data-l="en">National Day film</span><span data-l="ar">فيلم اليوم الوطني</span></span></button>
           <button type="button" class="also-film v" data-film="diriyah-opening" data-ratio="v"><video src="media/diriyah-opening-loop.mp4" poster="media/diriyah-opening.jpg" muted loop playsinline preload="none" class="autoloop"></video><span><span data-l="en">Opening film</span><span data-l="ar">فيلم الافتتاح</span></span></button>
         </div>
@@ -168,16 +181,10 @@
     <h2 class="self-title"><span data-l="en">I am the product of the work,<br><em>before my work is.</em></span><span data-l="ar">أنا نتاج الشغل،<br><em>قبل ما تكون أعمالي هي نتاج الشغل.</em></span></h2>
     <p class="self-lede"><span data-l="en">Not every film I made was the best looking it could be. But each one taught me how to do it better the next time, and left me with sharper techniques. The experience I carry is bigger than what you see on screen.</span><span data-l="ar">مو كل شغل سويته طلع بأجمل شكل ممكن. بس كل واحد علّمني كيف أسويه أحسن المرة الجاية، وعطاني تقنيات أفضل. الخبرة اللي عندي أكبر من اللي تشوفه على الشاشة.</span></p>
 
-    <div class="stats">
-      <div><b><span data-l="en">70K+ SAR</span><span data-l="ar">+70 ألف ريال</span></b><span data-l="en">cash collected at FPRINT</span><span data-l="ar">تحصيل نقدي في بصمة</span></div>
-      <div><b><span data-l="en">~7 months</span><span data-l="ar">7 شهور تقريباً</span></b><span data-l="en">from the first pitch</span><span data-l="ar">من أول عرض</span></div>
-      <div><b><span data-l="en">Pitch → delivery</span><span data-l="ar">من العرض للتسليم</span></b><span data-l="en">every stage, run end to end</span><span data-l="ar">كل مرحلة، أديرها كاملة</span></div>
-    </div>
-
     <div class="self-grid">
       <div class="self-block">
         <h4><span data-l="en">Creative, and business</span><span data-l="ar">إبداع، وبزنس</span></h4>
-        <p><span data-l="en">That number came from pitches. Ideas I brought to clients, that they said yes to and paid for. I understand the business behind the art: pricing, budgets, and what a film has to do for the brand that pays for it. Then I ran the whole operation, from the idea to the delivery.</span><span data-l="ar">هالرقم جا من العروض. أفكار قدمتها للعملاء، وقالوا لها نعم ودفعوا عليها. أفهم البزنس اللي ورا الفن: التسعير، الميزانيات، وإيش لازم يسوي الفيلم للبراند اللي يدفع عليه. وبعدها أدرت العملية كاملة، من الفكرة لين التسليم.</span></p>
+        <p><span data-l="en">Those numbers came from pitches: ideas I brought to clients that they said yes to and paid for. I understand the business behind the art: pricing, budgets, and what a film has to do for the brand that pays for it.</span><span data-l="ar">هالأرقام جات من العروض: أفكار قدمتها للعملاء، وقالوا لها نعم ودفعوا عليها. أفهم البزنس اللي ورا الفن: التسعير، الميزانيات، وإيش لازم يسوي الفيلم للبراند اللي يدفع عليه.</span></p>
       </div>
       <div class="self-block">
         <h4><span data-l="en">Made with ihsan</span><span data-l="ar">صُنع بإحسان</span></h4>
@@ -203,17 +210,17 @@
 <section class="about" id="about">
   <div class="wrap about-grid">
     <div>
-      <p class="kicker"><span data-l="en">About</span><span data-l="ar">عني</span></p>
-      <h2><span data-l="en">From the first cold call to the final frame.</span><span data-l="ar">من أول اتصال لين آخر لقطة.</span></h2>
-      <p><span data-l="en">I founded FPRINT · بصمة, a Saudi creative production house that was acquired in 2026. I ran the whole pipeline: finding clients, closing the deal, building the idea, and directing and producing the shoot through to delivery.</span><span data-l="ar">أسست بصمة · FPRINT، بيت إنتاج إبداعي سعودي تم الاستحواذ عليه في 2026. أدرت المسار كامل: جلب العملاء، إغلاق الصفقة، بناء الفكرة، وإخراج وإنتاج التصوير لين التسليم.</span></p>
-      <p><span data-l="en">My work starts from an insight: a truth, a habit, even a joke people share. Sometimes it's Saudi, but the strongest ones are human, because an audience is held together by a need more than by a nationality. I turn that insight into a film people want to watch.</span><span data-l="ar">شغلي يبدأ من ملاحظة: حقيقة، عادة، أو حتى نكتة يعرفها الناس. أحياناً تكون سعودية، بس أقواها الإنسانية، لأن الجمهور يجمعه احتياج أكثر من جنسية أو ثقافة. وأحوّل هالملاحظة لفيلم الناس تبي تشوفه.</span></p>
+      <p class="kicker"><span data-l="en">What I bring</span><span data-l="ar">وش أضيف</span></p>
+      <h2><span data-l="en">Ideas that start with people.</span><span data-l="ar">أفكار تبدأ من الناس.</span></h2>
+      <p><span data-l="en">My work starts from something people live: a truth, a habit, even a joke they share. Sometimes it's Saudi, but the strongest ones are human, because an audience is held together by a need more than by a nationality. I turn that into a film people want to watch.</span><span data-l="ar">شغلي يبدأ من شي يعيشه الناس: حقيقة، عادة، أو حتى نكتة يعرفونها. أحياناً تكون سعودية، بس أقواها الإنسانية، لأن الجمهور يجمعه احتياج أكثر من جنسية أو ثقافة. وأحوّلها لفيلم الناس تبي تشوفه.</span></p>
     </div>
     <div class="caps">
-      <div><h4><span data-l="en">Strategy</span><span data-l="ar">الاستراتيجية</span></h4><p><span data-l="en">Cultural insight, consumer research, pitch decks</span><span data-l="ar">الرؤى الثقافية، فهم المستهلك، العروض الإبداعية</span></p></div>
-      <div><h4><span data-l="en">Pre-production</span><span data-l="ar">ما قبل التصوير</span></h4><p><span data-l="en">Concepts, copywriting, mood boards, storyboards, casting, location scouting, shot lists</span><span data-l="ar">الأفكار، كتابة النصوص، مود بورد، ستوري بورد، كاستنج، استكشاف مواقع، قوائم لقطات</span></p></div>
-      <div><h4><span data-l="en">Production</span><span data-l="ar">التصوير</span></h4><p><span data-l="en">Directing, producing, crew building, lighting and blocking, drone, working with the DOP</span><span data-l="ar">الإخراج، الإنتاج، بناء الطاقم، الإضاءة والبلوكنج، الدرون، العمل مع مدير التصوير</span></p></div>
-      <div><h4><span data-l="en">Business</span><span data-l="ar">البزنس</span></h4><p><span data-l="en">Lead generation, sales, pricing, client management</span><span data-l="ar">جلب العملاء، البيع، التسعير، إدارة العملاء</span></p></div>
-      <div><h4><span data-l="en">Tools & languages</span><span data-l="ar">الأدوات واللغات</span></h4><p><span data-l="en">Premiere Pro, DaVinci Resolve, Adobe Audition, Lightroom, Higgsfield AI, Claude AI, Claude Code · Arabic (native), English, Japanese</span><span data-l="ar">Premiere Pro، DaVinci Resolve، Adobe Audition، Lightroom، Higgsfield AI، Claude AI، Claude Code · العربية (الأم)، الإنجليزية، اليابانية</span></p></div>
+      <div><h4><span data-l="en">Copywriting</span><span data-l="ar">كتابة النصوص</span></h4><p><span data-l="en">Concepts, scripts, taglines and on-screen copy, in Arabic and English</span><span data-l="ar">الأفكار، السكربتات، الجمل الإعلانية ونصوص الشاشة، بالعربي والإنجليزي</span></p></div>
+      <div><h4><span data-l="en">Cinematography (DOP)</span><span data-l="ar">التصوير السينمائي (مدير تصوير)</span></h4><p><span data-l="en">Composition, lighting, camera movement</span><span data-l="ar">التكوين، الإضاءة، حركة الكاميرا</span></p></div>
+      <div><h4><span data-l="en">Directing & producing</span><span data-l="ar">الإخراج والإنتاج</span></h4><p><span data-l="en">Storyboards, casting, locations, crew, the shoot day</span><span data-l="ar">الستوري بورد، الكاستنج، المواقع، الطاقم، يوم التصوير</span></p></div>
+      <div><h4><span data-l="en">Editing</span><span data-l="ar">المونتاج</span></h4><p><span data-l="en">Cutting, pacing, color, every format from 9:16 to 16:9</span><span data-l="ar">القص، الإيقاع، الألوان، كل المقاسات من 9:16 لين 16:9</span></p></div>
+      <div><h4><span data-l="en">Pitching & closing clients</span><span data-l="ar">العرض وإغلاق العملاء</span></h4><p><span data-l="en">Pitch decks, pricing, sales scripts, client management</span><span data-l="ar">العروض الإبداعية، التسعير، نصوص البيع، إدارة العملاء</span></p></div>
+      <div><h4><span data-l="en">Tools & languages</span><span data-l="ar">الأدوات واللغات</span></h4><p><span data-l="en">Premiere Pro, DaVinci Resolve, Adobe Audition, Lightroom, Higgsfield AI, Claude AI, Claude Code · Arabic (native), English (fluent), Japanese (conversational)</span><span data-l="ar">Premiere Pro، DaVinci Resolve، Adobe Audition، Lightroom، Higgsfield AI، Claude AI، Claude Code · العربية (الأم)، الإنجليزية (بطلاقة)، اليابانية (محادثة)</span></p></div>
     </div>
   </div>
 </section>
@@ -242,6 +249,6 @@
 </dialog>
 
 <script src="eye-data.js"></script>
-<script src="main.js?v=10"></script>
+<script src="main.js?v=11"></script>
 </body>
 </html>

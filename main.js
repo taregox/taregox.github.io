@@ -34,7 +34,7 @@ const PROJECTS = [
     sum:{en:'A founder-led ad series for a padel-ball pressuriser.',ar:'سلسلة إعلانات بصوت المؤسس لجهاز يحافظ على كور البادل.'},
     idea:{en:'Two years of playing, the problem, six months of research, the product, ten court contracts. The founder tells it straight to camera, then a kinetic cut sells the product.',ar:'سنتين لعب، المشكلة، ست شهور بحث، المنتج، عشر عقود مع ملاعب. المؤسس يحكيها للكاميرا مباشرة، وبعدها نسخة كاينتك تبيع المنتج.'},
     role:{en:'Concept, script, direction, shoot, on-screen copy.',ar:'الفكرة، النص، الإخراج، التصوير، نصوص الشاشة.'},
-    films:[['ballpress-founder','l',{en:'Founder story',ar:'قصة المؤسس'}],['ballpress-kinetic','l',{en:'Kinetic cut',ar:'نسخة كاينتك'}]],
+    films:[['ballpress-founder','l',{en:'Founder story',ar:'قصة المؤسس'}],['ballpress-kinetic','l',{en:'Kinetic cut',ar:'نسخة كاينتك'}],['ballpress-courts','l',{en:'For court owners',ar:'لأصحاب الملاعب'}],['ballpress-club','l',{en:'At the club',ar:'في النادي'}],['ballpress-overgrip','l',{en:'Overgrip explainer',ar:'شرح الأوفرجريب'}],['ballpress-overgrip-tip','v',{en:'Sweaty hands tip',ar:'نصيحة لليد المتعرقة'}]],
   },
   {
     id:'strike', cover:'strike-2', client:'Strike',
@@ -637,3 +637,17 @@ function mountDeck(root, pages, alt){
 }
 mountDeck($('#deck-8oz'), BOARDS_8OZ, '8OZ storyboard page');
 mountDeck($('#deck-diriyah'), BOARDS_DIRIYAH, 'Diriyah Tea storyboard page');
+
+
+// phone nav bar: a copy of the header links, shown once the hero is behind you, hidden near the contact icons
+{
+  const bar = document.createElement('nav'); bar.className = 'mbar'; bar.setAttribute('aria-label','Sections');
+  bar.innerHTML = document.querySelector('.nav nav').innerHTML; document.body.appendChild(bar);
+  const contact = document.getElementById('contact');
+  const upd = () => {
+    const past = scrollY > innerHeight * .6;
+    const nearEnd = contact && contact.getBoundingClientRect().top < innerHeight * .5;
+    bar.classList.toggle('on', past && !nearEnd);
+  };
+  addEventListener('scroll', upd, {passive:true}); upd();
+}
