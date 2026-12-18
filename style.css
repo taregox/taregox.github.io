@@ -97,7 +97,7 @@ html[lang=ar] .story dt{letter-spacing:0;font-size:14px}
 
 /* process */
 .note{color:var(--soft);margin:-14px 0 36px}
-.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(8,1fr);gap:10px}
+.steps{list-style:none;margin:0;padding:10px 0 0;display:grid;grid-template-columns:repeat(8,1fr);gap:10px}
 .steps li{border:1px solid var(--line);border-radius:10px;padding:16px 14px;background:var(--bg2)}
 .steps li.core{border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,var(--bg2))}
 .steps i{font-style:normal;color:var(--sand);font-size:13px;display:block}
@@ -381,3 +381,93 @@ html[lang=ar] .story dd.big{line-height:1.6}
 html[lang=ar] .steps span{line-height:1.7}
 html[lang=ar] .honest .aim{line-height:1.75}
 html[lang=ar] .stats b{line-height:1.35}
+.self-title{margin-bottom:22px}
+.self-lede{color:var(--soft);font-size:clamp(17px,1.6vw,20px);max-width:62ch;margin:0 0 56px}
+
+/* ---------- pipeline: living cards ---------- */
+.steps li{position:relative;display:flex;flex-direction:column;gap:2px;cursor:pointer;overflow:hidden;
+  transition:transform .45s cubic-bezier(.2,.7,.2,1),border-color .35s,background .35s,box-shadow .45s}
+.steps li.core{border-color:color-mix(in srgb,var(--red) 55%,var(--line));background:var(--bg2)}
+.steps li.core i::after{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--red);margin-inline-start:8px;vertical-align:middle}
+.steps li::after{content:'';position:absolute;inset-inline:14px;bottom:0;height:2px;background:var(--sand);transform:scaleX(0);transform-origin:left}
+html[lang=ar] .steps li::after{transform-origin:right}
+.steps li.play{transform:translateY(-8px);border-color:var(--sand);background:color-mix(in srgb,var(--sand) 7%,var(--bg2));box-shadow:0 18px 40px -18px rgba(0,0,0,.8)}
+.steps li.play::after{animation:stepFill 2.6s linear forwards}
+.steps li:focus-visible{outline:2px solid var(--sand);outline-offset:3px}
+@keyframes stepFill{to{transform:scaleX(1)}}
+
+.sym{width:58px;height:58px;margin:12px 0 8px;overflow:visible;color:var(--soft);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:color .35s,transform .45s}
+.sym .dim{opacity:.45}
+.sym .acc{stroke:var(--red)}
+.sym .fill{fill:currentColor;stroke:none}
+.sym .fill.acc{fill:var(--red)}
+.steps li.play .sym{color:var(--ink);transform:scale(1.08)}
+.steps li.play .sym .acc{stroke:var(--sand)} .steps li.play .sym .fill.acc{fill:var(--sand)}
+.sym *{transform-box:fill-box;transform-origin:center}
+
+/* 1 find: radar */
+.sym-1 .sweep{transform-box:view-box;transform-origin:32px 32px}
+.sym-1 .wedge{fill:currentColor;stroke:none;opacity:.12}
+.sym-1 .ring{fill:none;opacity:0}
+.play .sym-1 .sweep{animation:spin 2.6s linear infinite}
+.play .sym-1 .ring{animation:ping 1.3s ease-out .6s infinite}
+.play .sym-1 .ping{animation:blip 1.3s ease-out .6s infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes ping{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(4)}}
+@keyframes blip{0%,100%{transform:scale(1)}20%{transform:scale(1.6)}}
+.sym-1 .ping{fill:var(--red);stroke:none} .play .sym-1 .ping{fill:var(--sand)}
+
+/* 2 close: the signature writes itself */
+.sym-2 .sig{stroke-dasharray:1;stroke-dashoffset:0}
+.play .sym-2 .sig{animation:draw 1.6s cubic-bezier(.5,0,.3,1) .3s both}
+.play .sym-2 rect{animation:nudge 2.6s ease both}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes nudge{0%,70%{transform:rotate(0)}80%{transform:rotate(-4deg)}100%{transform:rotate(0)}}
+
+/* 3 insight: the eye looks around, then blinks */
+.play .sym-3 .pupil{animation:look 2.6s ease-in-out both}
+.play .sym-3 .lid{animation:blink 2.6s ease both}
+@keyframes look{0%,8%{transform:translate(0,0)}22%,34%{transform:translate(-10px,-2px)}48%,60%{transform:translate(10px,1px)}74%,100%{transform:translate(0,0)}}
+@keyframes blink{0%,80%,92%,100%{transform:scaleY(1)}86%{transform:scaleY(.08)}}
+
+/* 4 pitch: line rises, coins drop and stack */
+.sym-4 .rise{stroke-dasharray:1}
+.play .sym-4 .rise{animation:draw 1s ease .1s both}
+.play .sym-4 .coin{animation:drop .5s cubic-bezier(.4,0,.6,1.4) both}
+.play .sym-4 .c1{animation-delay:.9s}.play .sym-4 .c2{animation-delay:1.25s}.play .sym-4 .c3{animation-delay:1.6s}
+@keyframes drop{from{transform:translateY(-34px);opacity:0}60%{opacity:1}to{transform:translateY(0);opacity:1}}
+
+/* 5 board: frames sketch in one by one */
+.sym-5 .sk{stroke-dasharray:1}
+.play .sym-5 .sk{animation:draw .55s ease both}
+.play .sym-5 .s1{animation-delay:.15s}.play .sym-5 .s2{animation-delay:.7s}.play .sym-5 .s3{animation-delay:1.25s}.play .sym-5 .s4{animation-delay:1.8s}
+
+/* 6 cast & scout: route, then the pin drops */
+.sym-6 .route{stroke-dasharray:.04 .05}
+.sym-6 .pin path{fill:var(--bg2)}
+.play .sym-6 .route{animation:route 1.4s linear both}
+.play .sym-6 .pin{animation:pin .7s cubic-bezier(.3,0,.5,1.5) 1.2s both}
+@keyframes route{from{stroke-dashoffset:1;opacity:0}10%{opacity:1}to{stroke-dashoffset:0}}
+@keyframes pin{from{transform:translateY(-22px);opacity:0}to{transform:translateY(0);opacity:1}}
+
+/* 7 direct: clap */
+.sym-7 .arm{transform-box:view-box;transform-origin:9px 28px}
+.play .sym-7 .arm{animation:clap 1.3s cubic-bezier(.6,0,.4,1) infinite}
+.play .sym-7 rect{animation:thud 1.3s ease infinite}
+@keyframes clap{0%,15%{transform:rotate(-24deg)}45%{transform:rotate(0)}55%{transform:rotate(-3deg)}65%,100%{transform:rotate(0)}}
+@keyframes thud{0%,42%{transform:translateY(0)}48%{transform:translateY(1.5px)}56%,100%{transform:translateY(0)}}
+
+/* 8 deliver: render bar fills, check lands */
+.sym-8 .bar{transform-box:view-box;transform-origin:10.5px 42px}
+.sym-8 .chk{stroke-dasharray:1}
+.play .sym-8 .bar{animation:bar 1.5s cubic-bezier(.6,0,.3,1) both}
+.play .sym-8 .chk{animation:draw .45s ease 1.6s both}
+.play .sym-8 > path:first-child{animation:pulse 1.5s ease both}
+@keyframes bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+
+@media (prefers-reduced-motion:reduce){
+  .steps li.play .sym *, .steps li.play::after{animation:none!important}
+  .steps li.play{transform:none}
+}
+.steps i span{display:inline;font-size:inherit;color:inherit;line-height:inherit}

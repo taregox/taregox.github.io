@@ -64,8 +64,79 @@ const bi = o => `<span data-l="en">${esc(o.en)}</span><span data-l="ar">${esc(o.
 const arNum = n => n.toLocaleString('ar-SA');
 
 // ---------- render ----------
+// each stage gets a drawn symbol that acts out its meaning
+const SYM = [
+  // find: a radar sweeps and pings a lead
+  `<circle cx="32" cy="32" r="24"/><circle cx="32" cy="32" r="15" class="dim"/><circle cx="32" cy="32" r="6" class="dim"/>
+   <g class="sweep"><path d="M32 32 L32 8"/><path d="M32 32 L32 8 A24 24 0 0 1 49 15 Z" class="wedge"/></g>
+   <circle cx="45" cy="21" r="2.6" class="ping acc"/><circle cx="45" cy="21" r="2.6" class="ring acc"/>`,
+  // close: a contract gets signed
+  `<rect x="14" y="7" width="36" height="50" rx="3"/><path d="M21 17h22M21 24h22M21 31h14" class="dim"/>
+   <path d="M19 50h26" class="dim"/><path class="sig acc" pathLength="1" d="M19 46c3-9 6-9 6-3s-2 6 1 2 4-9 6-4 1 6 4 2 3-5 5-2 2 3 5 0"/>`,
+  // insight: an eye looks around, then blinks
+  `<g class="lid"><path d="M5 32Q32 6 59 32Q32 58 5 32Z"/>
+   <clipPath id="eyeclip"><path d="M5 32Q32 6 59 32Q32 58 5 32Z"/></clipPath>
+   <g clip-path="url(#eyeclip)"><g class="pupil"><circle cx="32" cy="32" r="9"/><circle cx="32" cy="32" r="3.4" class="fill acc"/></g></g></g>
+   <path d="M32 10V4M20 13l-3-5M44 13l3-5" class="dim"/>`,
+  // pitch: the deck lands, the line rises, coins stack
+  `<rect x="5" y="9" width="40" height="28" rx="2"/><path d="M25 37v8M18 49l7-4 7 4" class="dim"/>
+   <path class="rise acc" pathLength="1" d="M11 31l8-7 7 4 13-12"/>
+   <g class="coin c1"><ellipse cx="53" cy="53" rx="7" ry="2.6"/></g>
+   <g class="coin c2"><ellipse cx="53" cy="48" rx="7" ry="2.6"/></g>
+   <g class="coin c3"><ellipse cx="53" cy="43" rx="7" ry="2.6" class="acc"/></g>`,
+  // board: four frames sketch themselves in
+  `<rect x="6" y="10" width="24" height="18" rx="1.5"/><rect x="34" y="10" width="24" height="18" rx="1.5"/>
+   <rect x="6" y="36" width="24" height="18" rx="1.5"/><rect x="34" y="36" width="24" height="18" rx="1.5"/>
+   <path class="sk s1" pathLength="1" d="M9 25l6-8 4 5 3-3 5 6"/>
+   <path class="sk s2" pathLength="1" d="M46 14a4 4 0 1 1 0 .1M42 26v-4q4-4 8 0v4"/>
+   <path class="sk s3" pathLength="1" d="M10 48h16M14 48v-6h8v6M18 42v-3"/>
+   <path class="sk s4 acc" pathLength="1" d="M38 45h14m-4-4 4 4-4 4"/>`,
+  // cast & scout: a route draws across the map, a pin drops
+  `<path d="M6 18l15-6 22 6 15-6v36l-15 6-22-6-15 6Z"/><path d="M21 12v36M43 18v36" class="dim"/>
+   <path class="route" pathLength="1" d="M11 44q8-2 12-10t16-8"/>
+   <g class="pin acc"><path d="M42 31c-5-6-9-9-9-14a9 9 0 0 1 18 0c0 5-4 8-9 14Z"/><circle cx="42" cy="17" r="3"/></g>`,
+  // direct: the clapper claps
+  `<rect x="9" y="28" width="46" height="26" rx="2"/><path d="M9 36h46" class="dim"/><path d="M16 44h14M16 49h9" class="dim"/>
+   <g class="arm"><path d="M9 28V19h46v9Z"/><path d="M17 19l-6 9M27 19l-6 9M37 19l-6 9M47 19l-6 9" class="acc"/></g>`,
+  // deliver: it renders, it ships, it's paid
+  `<path d="M24 9l16 10-16 10Z"/><rect x="8" y="38" width="48" height="9" rx="4.5"/>
+   <rect class="bar fill acc" x="10.5" y="40.5" width="43" height="4" rx="2"/>
+   <path class="chk acc" pathLength="1" d="M44 21l5 5 9-10"/>`,
+];
+// clicking a stage scrolls to where it shows up in the work
+const STEP_TO = ['#me','#me','#work','#deck-8oz','#bvs','#bvs-diriyah','#diriyah','#grid'];
 $('#steps').innerHTML = STEPS.map(([t,d],i) =>
-  `<li class="${i>=2&&i<=6?'core':''}"><i><span data-l="en">${i+1}</span><span data-l="ar">${arNum(i+1)}</span></i><b>${bi(t)}</b><span>${bi(d)}</span></li>`).join('');
+  `<li class="${i>=2&&i<=6?'core':''}" data-to="${STEP_TO[i]}" tabindex="0" role="link">
+    <i><span data-l="en">${i+1}</span><span data-l="ar">${arNum(i+1)}</span></i>
+    <svg class="sym sym-${i+1}" viewBox="0 0 64 64" aria-hidden="true">${SYM[i]}</svg>
+    <b>${bi(t)}</b><span>${bi(d)}</span></li>`).join('');
+{
+  const list = $('#steps'), items = [...list.children];
+  let at = -1, timer = 0, hold = false, seen = false;
+  const play = i => { items.forEach((li,k) => li.classList.toggle('play', k === i)); at = i; };
+  const tick = () => { if(!hold && seen) play((at + 1) % items.length); };
+  const start = () => { clearInterval(timer); timer = setInterval(tick, 2600); };
+  const narrow = matchMedia('(max-width:900px)');
+  // wide screens: a playhead walks through the stages; narrow screens: the card in the middle of the screen plays
+  new IntersectionObserver(([en]) => {
+    seen = en.isIntersecting && !narrow.matches;
+    if(seen){ if(at < 0) play(0); start(); } else clearInterval(timer);
+  }, {threshold:.35}).observe(list);
+  const mid = new IntersectionObserver(ens => {
+    if(!narrow.matches || hold) return;
+    ens.forEach(en => { if(en.isIntersecting) play(items.indexOf(en.target)); });
+  }, {rootMargin:'-42% 0px -42% 0px'});
+  items.forEach(li => mid.observe(li));
+  items.forEach((li,i) => {
+    li.addEventListener('pointerenter', () => { hold = true; if(at !== i){ li.classList.remove('play'); void li.offsetWidth; play(i); } });
+    li.addEventListener('pointerleave', () => { hold = false; start(); });
+    li.addEventListener('focus', () => { hold = true; play(i); });
+    li.addEventListener('blur', () => { hold = false; });
+    const go = () => document.querySelector(li.dataset.to)?.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block:'start'});
+    li.addEventListener('click', go);
+    li.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); go(); } });
+  });
+}
 
 $('#grid').innerHTML = PROJECTS.map(p => `
   <button class="card" type="button" data-id="${p.id}">
@@ -206,12 +277,12 @@ const cur = { x: mouse.x, y: mouse.y };
 if(fine){
   document.documentElement.classList.add('has-cursor');
   document.addEventListener('pointerover', e => {
-    const card = e.target.closest('.card, [data-zoom], [data-still], .feature-film video, .bvs-frame, .dk.front, [data-film]');
+    const card = e.target.closest('.card, [data-zoom], [data-still], .feature-film video, .bvs-frame, .dk.front, [data-film], .steps li');
     const link = e.target.closest('a, button, .lang');
     cursor.classList.toggle('on-card', !!card);
     cursor.classList.toggle('on-link', !card && !!link);
     const ar = document.documentElement.lang === 'ar';
-    label.textContent = card ? card.matches('.bvs-frame') ? (ar?'حرّك':'Move') : (card.matches('[data-zoom], [data-still], .dk') ? (ar?'كبّر':'View') : (ar?'شاهد':'Watch')) : '';
+    label.textContent = card ? card.matches('.steps li') ? (ar?'شوفها':'See it') : card.matches('.bvs-frame') ? (ar?'حرّك':'Move') : (card.matches('[data-zoom], [data-still], .dk') ? (ar?'كبّر':'View') : (ar?'شاهد':'Watch')) : '';
   });
   document.addEventListener('pointerdown', () => cursor.classList.add('down'));
   document.addEventListener('pointerup', () => cursor.classList.remove('down'));
