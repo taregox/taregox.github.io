@@ -154,7 +154,6 @@ $('#grid').innerHTML = PROJECTS.map(p => `
 const modal = $('#modal'), body = $('#modal-body');
 function openProject(id){
   const p = PROJECTS.find(x => x.id === id); if(!p) return;
-  modal.classList.remove('photo');
   body.innerHTML = `
     <div class="m-head"><h3>${esc(p.client)}</h3><p>${bi(p.tag)}</p></div>
     <div class="m-films">${p.films.map(([f,r,c]) => `
@@ -175,12 +174,10 @@ function openProject(id){
   if(p.bvs) mountBVS(body.querySelector('.bvs'), p.bvs.scenes, p.bvs.dir);
 }
 function openFilm(f, ratio){
-  modal.classList.remove('photo');
   body.innerHTML = `<div class="m-films"><figure class="${ratio==='v'?'v':''}"><video src="media/${esc(f)}.mp4" poster="media/${esc(f)}.jpg" controls autoplay playsinline></video></figure></div>`;
   if(!modal.open) modal.showModal();
 }
 function openZoom(src){
-  modal.classList.remove('photo');
   body.innerHTML = `<div class="zoom"><img src="${esc(src)}" alt="Storyboard page"></div>`;
   if(!modal.open) modal.showModal();
 }
@@ -286,12 +283,12 @@ const cur = { x: mouse.x, y: mouse.y };
 if(fine){
   document.documentElement.classList.add('has-cursor');
   document.addEventListener('pointerover', e => {
-    const card = e.target.closest('.card, [data-zoom], [data-still], .feature-film video, .bvs-frame, .dk.front, [data-film], .steps li');
+    const card = e.target.closest('.card, [data-zoom], .feature-film video, .bvs-frame, .dk.front, [data-film], .steps li');
     const link = e.target.closest('a, button, .lang');
     cursor.classList.toggle('on-card', !!card);
     cursor.classList.toggle('on-link', !card && !!link);
     const ar = document.documentElement.lang === 'ar';
-    label.textContent = card ? card.matches('.steps li') ? (ar?'شوفها':'See it') : card.matches('.bvs-frame') ? (ar?'حرّك':'Move') : (card.matches('[data-zoom], [data-still], .dk') ? (ar?'كبّر':'View') : (ar?'شاهد':'Watch')) : '';
+    label.textContent = card ? card.matches('.steps li') ? (ar?'شوفها':'See it') : card.matches('.bvs-frame') ? (ar?'حرّك':'Move') : (card.matches('[data-zoom], .dk') ? (ar?'كبّر':'View') : (ar?'شاهد':'Watch')) : '';
   });
   document.addEventListener('pointerdown', () => cursor.classList.add('down'));
   document.addEventListener('pointerup', () => cursor.classList.remove('down'));
@@ -359,89 +356,7 @@ requestAnimationFrame(frame);
   }
 }
 
-// ---------- stills: a film roll you scroll through ----------
-const STILLS = [
-  [1200,1800,'Gold','ذهب'],[1800,1233,'The dome','القبة'],[1200,1800,'The break','الضربة الأولى'],
-  [1200,1800,'Shades','نظارة'],[1200,1800,'Petals','ورد'],[1800,1200,'Crossing','عبور'],
-  [1350,1800,'Bread','خبز'],[1738,1159,'Full moon','بدر'],[1012,1800,'Red','أحمر'],
-  [1200,1800,'Mihrab','المحراب'],[1200,1800,'Lights','أضواء'],[1800,1012,'Sunset','غروب'],
-  [1200,1800,'Red scarf','الشال الأحمر'],[1440,1800,'Looking up','من تحت'],[1200,1800,'Bouquet','باقة'],
-  [1200,1800,'Bride','عروس'],[1800,1200,'Storm','عاصفة'],[1350,1800,'Crosswalk','ممر المشاة'],
-  [1800,1200,'Red flower','وردة حمراء'],
-];
 const pad = n => String(n).padStart(2,'0');
-const stillsSec = $('#stills'), roll = $('#roll'), rollTrack = $('#rollTrack');
-rollTrack.innerHTML = STILLS.map(([w,h,en,ar],i) => `
-  <button class="frame" type="button" data-still="${i}" style="--r:${(w/h).toFixed(3)}">
-    <span class="pic"><img src="stills/${pad(i+1)}-s.jpg" alt="${esc(en)}" loading="lazy" width="${w}" height="${h}"></span>
-    <span class="fcap"><b>${pad(i+1)}</b></span>
-  </button>`).join('');
-const frames = [...rollTrack.querySelectorAll('.frame')];
-const pinned = () => fine && innerWidth > 900;
-function sizeStills(){
-  if(pinned()){
-    stillsSec.classList.add('pinned');
-    const dist = rollTrack.scrollWidth - innerWidth;
-    stillsSec.style.height = (dist + innerHeight * 1.15) + 'px';
-  } else {
-    stillsSec.classList.remove('pinned');
-    stillsSec.style.height = ''; rollTrack.style.transform = '';
-  }
-}
-addEventListener('resize', sizeStills);
-addEventListener('load', sizeStills);
-sizeStills();
-let rollIdx = -1;
-function updateStills(){
-  const r = stillsSec.getBoundingClientRect();
-  if(r.bottom < 0 || r.top > innerHeight) return;
-  if(pinned()){
-    const dist = rollTrack.scrollWidth - innerWidth;
-    const p = Math.min(1, Math.max(0, -r.top / (stillsSec.offsetHeight - innerHeight)));
-    rollTrack.style.transform = `translate3d(${(-p*dist).toFixed(1)}px,0,0)`;
-    $('#rollBar').style.transform = `scaleX(${p.toFixed(3)})`;
-  } else {
-    const max = roll.scrollWidth - roll.clientWidth;
-    $('#rollBar').style.transform = `scaleX(${max>0 ? (Math.abs(roll.scrollLeft)/max).toFixed(3) : 0})`;
-  }
-  // which frame is in the middle, and a little parallax inside each frame
-  let best = 0, bestD = Infinity;
-  frames.forEach((f,i) => {
-    const fr = f.getBoundingClientRect(), c = fr.left + fr.width/2, d = c - innerWidth/2;
-    if(Math.abs(d) < bestD){ bestD = Math.abs(d); best = i; }
-    if(!reduce && fr.right > -200 && fr.left < innerWidth + 200)
-      f.querySelector('img').style.transform = `scale(1.12) translateX(${(-d/innerWidth*28).toFixed(1)}px)`;
-  });
-  if(best !== rollIdx){ rollIdx = best; $('#rollCount').textContent = `${pad(best+1)} / ${STILLS.length}`; }
-}
-(function loop(){ updateStills(); requestAnimationFrame(loop); })();
-
-// lightbox
-let stillAt = 0;
-function openStill(i){
-  stillAt = (i + STILLS.length) % STILLS.length;
-  const [w,h,en,ar] = STILLS[stillAt];
-  body.innerHTML = `<div class="lb">
-    <img src="stills/${pad(stillAt+1)}.jpg" alt="${esc(en)}" width="${w}" height="${h}">
-    <div class="lb-bar">
-      <button type="button" class="lb-prev" aria-label="Previous">←</button>
-      <span><b>${pad(stillAt+1)}</b></span>
-      <button type="button" class="lb-next" aria-label="Next">→</button>
-    </div></div>`;
-  modal.classList.add('photo');
-  if(!modal.open) modal.showModal();
-}
-document.addEventListener('click', e => {
-  const f = e.target.closest('[data-still]'); if(f) return openStill(+f.dataset.still);
-  if(e.target.closest('.lb-prev')) return openStill(stillAt - 1);
-  if(e.target.closest('.lb-next')) return openStill(stillAt + 1);
-});
-document.addEventListener('keydown', e => {
-  if(!modal.open || !modal.classList.contains('photo')) return;
-  if(e.key === 'ArrowRight') openStill(stillAt + 1);
-  if(e.key === 'ArrowLeft') openStill(stillAt - 1);
-});
-modal.addEventListener('close', () => modal.classList.remove('photo'));
 
 // ---------- board -> shot: wipe between the animated storyboard and the real shot ----------
 const BVS = [
