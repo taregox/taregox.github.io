@@ -29,7 +29,7 @@ const PROJECTS = [
     films:[['furniture-food','l',{en:'Dining table',ar:'طاولة الطعام'}],['furniture-tables','l',{en:'Coffee tables',ar:'طاولات القهوة'}],['furniture-kidbed','l',{en:'Kids’ room',ar:'غرفة الأطفال'}]],
   },
   {
-    id:'ballpress', cover:'ballpress-founder', client:'Ball Press',
+    id:'ballpress', cover:'ballpress-overgrip', client:'Ball Press',
     tag:{en:'Product ad series',ar:'سلسلة إعلانات منتج'},
     sum:{en:'A founder-led ad series for a padel-ball pressuriser.',ar:'سلسلة إعلانات بصوت المؤسس لجهاز يحافظ على كور البادل.'},
     idea:{en:'Two years of playing, the problem, six months of research, the product, ten court contracts. The founder tells it straight to camera, then a kinetic cut sells the product.',ar:'سنتين لعب، المشكلة، ست شهور بحث، المنتج، عشر عقود مع ملاعب. المؤسس يحكيها للكاميرا مباشرة، وبعدها نسخة كاينتك تبيع المنتج.'},
@@ -195,7 +195,16 @@ modal.addEventListener('close', () => { body.querySelectorAll('video').forEach(v
 
 // ---------- loops play only while on screen ----------
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-if(reduce){ const h=$('.hero-vid'); h.removeAttribute('autoplay'); h.pause(); }
+// hero: loads behind the eye intro, then plays from its very first frame as the intro opens
+let heroStarted = false;
+function startHero(){
+  const v = $('.hero-vid'); if(!v || reduce || heroStarted) return; heroStarted = true;
+  try{ v.currentTime = 0; }catch(e){}
+  let went = false;
+  const go = () => { if(went) return; went = true; v.play().catch(() => {}); };
+  if(v.readyState >= 4) go();
+  else { v.addEventListener('canplaythrough', go, {once:true}); setTimeout(go, 1200); }
+}
 const io = new IntersectionObserver(entries => {
   for(const en of entries){
     const v = en.target.tagName === 'VIDEO' ? en.target : en.target.querySelector('video');
@@ -341,10 +350,10 @@ requestAnimationFrame(frame);
 {
   const intro = $('#intro');
   // plays on every visit, phone or desktop: ~1.8s of the eye, then the site
-  if(reduce){ intro.remove(); }
+  if(reduce || !intro){ intro?.remove(); startHero(); }
   else {
     document.documentElement.classList.add('intro-on');
-    const done = () => { intro.classList.add('out'); document.documentElement.classList.remove('intro-on'); setTimeout(() => intro.remove(), 900); };
+    const done = () => { startHero(); intro.classList.add('out'); document.documentElement.classList.remove('intro-on'); setTimeout(() => intro.remove(), 900); };
     setTimeout(done, 1850);
     intro.addEventListener('click', done);
   }
