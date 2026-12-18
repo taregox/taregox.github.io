@@ -13,15 +13,6 @@ const STEPS = [
 // ratio: v = vertical 9:16, s = square, l = landscape
 const PROJECTS = [
   {
-    id:'diriyah', cover:'diriyah-ad', client:'Diriyah Tea',
-    tag:{en:'National Day · Opening',ar:'اليوم الوطني · الافتتاح'},
-    sum:{en:'A National Day film shot on a majlis set, plus launch films for the tea house.',ar:'فيلم اليوم الوطني في مجلس بنيناه، وأفلام افتتاح لبيت الشاي.'},
-    idea:{en:'Build a majlis set inside the tea house and let guests talk about what the day means to them, in their own words.',ar:'نبني مجلس داخل بيت الشاي ونخلي الضيوف يتكلمون عن معنى اليوم بكلامهم.'},
-    role:{en:'Concept, hand-drawn storyboard, set, casting, direction, shoot, edit.',ar:'الفكرة، ستوري بورد بخط اليد، الديكور، الكاستنج، الإخراج، التصوير، المونتاج.'},
-    films:[['diriyah-ad','s',{en:'National Day ad',ar:'إعلان اليوم الوطني'}],['diriyah-nd','l',{en:'National Day film',ar:'فيلم اليوم الوطني'}],['diriyah-opening','v',{en:'Opening film',ar:'فيلم الافتتاح'}]],
-    bvs:{dir:'media/bvs-diriyah', intro:{en:'The National Day ad was drawn frame by frame before the shoot. Move across the frame to wipe between the board and the final ad.',ar:'إعلان اليوم الوطني انرسم لقطة لقطة قبل التصوير. حرّك على الصورة عشان تقارن بين البورد والإعلان النهائي.'}},
-  },
-  {
     id:'naeemhills', cover:'naeemhills', client:'Rakza · Ibham',
     tag:{en:'Naeem Hills · Real estate',ar:'نعيم هيلز · عقار'},
     sum:{en:'A vertical walkthrough for Naeem Hills, a four-unit building by Ibham Real Estate Development, marketed by Rakza.',ar:'جولة عمودية في نعيم هيلز، مبنى من أربع وحدات من إبهام للتطوير العقاري، وتسويق ركزة.'},
@@ -64,6 +55,7 @@ const PROJECTS = [
 ];
 
 const BOARDS_8OZ = ['8oz-1','8oz-2','8oz-3','8oz-4','8oz-5','8oz-6'];
+const BOARDS_DIRIYAH = ['diriyah-deck-1','diriyah-deck-2','diriyah-deck-3','diriyah-deck-4','diriyah-deck-5','diriyah-deck-6'];
 
 // ---------- helpers ----------
 const $ = s => document.querySelector(s);
@@ -86,8 +78,6 @@ $('#grid').innerHTML = PROJECTS.map(p => `
     <p>${bi(p.sum)}</p>
   </button>`).join('');
 
-$('#boards-8oz').innerHTML = BOARDS_8OZ.map(b =>
-  `<button type="button" data-zoom="boards/${b}.jpg"><img src="boards/${b}.jpg" alt="8OZ storyboard page" loading="lazy"></button>`).join('');
 
 // ---------- modal ----------
 const modal = $('#modal'), body = $('#modal-body');
@@ -113,6 +103,11 @@ function openProject(id){
   body.scrollTop = 0;
   if(p.bvs) mountBVS(body.querySelector('.bvs'), p.bvs.scenes, p.bvs.dir);
 }
+function openFilm(f, ratio){
+  modal.classList.remove('photo');
+  body.innerHTML = `<div class="m-films"><figure class="${ratio==='v'?'v':''}"><video src="media/${esc(f)}.mp4" poster="media/${esc(f)}.jpg" controls autoplay playsinline></video></figure></div>`;
+  if(!modal.open) modal.showModal();
+}
 function openZoom(src){
   modal.classList.remove('photo');
   body.innerHTML = `<div class="zoom"><img src="${esc(src)}" alt="Storyboard page"></div>`;
@@ -121,6 +116,7 @@ function openZoom(src){
 document.addEventListener('click', e => {
   const card = e.target.closest('.card'); if(card) return openProject(card.dataset.id);
   const z = e.target.closest('[data-zoom]'); if(z) return openZoom(z.dataset.zoom);
+  const fm = e.target.closest('[data-film]'); if(fm) return openFilm(fm.dataset.film, fm.dataset.ratio);
 });
 $('.close').addEventListener('click', () => modal.close());
 modal.addEventListener('click', e => { if(e.target === modal) modal.close(); });
@@ -210,12 +206,12 @@ const cur = { x: mouse.x, y: mouse.y };
 if(fine){
   document.documentElement.classList.add('has-cursor');
   document.addEventListener('pointerover', e => {
-    const card = e.target.closest('.card, [data-zoom], [data-still], .feature-film video, .bvs-frame');
+    const card = e.target.closest('.card, [data-zoom], [data-still], .feature-film video, .bvs-frame, .dk.front, [data-film]');
     const link = e.target.closest('a, button, .lang');
     cursor.classList.toggle('on-card', !!card);
     cursor.classList.toggle('on-link', !card && !!link);
     const ar = document.documentElement.lang === 'ar';
-    label.textContent = card ? card.matches('.bvs-frame') ? (ar?'حرّك':'Move') : (card.matches('[data-zoom], [data-still]') ? (ar?'كبّر':'View') : (ar?'شاهد':'Watch')) : '';
+    label.textContent = card ? card.matches('.bvs-frame') ? (ar?'حرّك':'Move') : (card.matches('[data-zoom], [data-still], .dk') ? (ar?'كبّر':'View') : (ar?'شاهد':'Watch')) : '';
   });
   document.addEventListener('pointerdown', () => cursor.classList.add('down'));
   document.addEventListener('pointerup', () => cursor.classList.remove('down'));
@@ -273,13 +269,12 @@ requestAnimationFrame(frame);
 // ---------- intro: the eye draws itself, then opens onto the site ----------
 {
   const intro = $('#intro');
-  let seen = false; try{ seen = sessionStorage.getItem('introSeen') === '1'; }catch{}
-  if(reduce || seen){ intro.remove(); }
+  // plays on every visit, phone or desktop: ~1.8s of the eye, then the site
+  if(reduce){ intro.remove(); }
   else {
-    try{ sessionStorage.setItem('introSeen','1'); }catch{}
     document.documentElement.classList.add('intro-on');
     const done = () => { intro.classList.add('out'); document.documentElement.classList.remove('intro-on'); setTimeout(() => intro.remove(), 900); };
-    setTimeout(done, 2100);
+    setTimeout(done, 1850);
     intro.addEventListener('click', done);
   }
 }
@@ -402,7 +397,6 @@ const BVS_DIRIYAH = [
    board:{en:'Rack focus, then “عزنا بطبعنا” and the logos.',ar:'تغبيش، ثم "عزنا بطبعنا" والشعارات.'},
    shot:{en:'Exactly as drawn.',ar:'زي ما انرسمت بالضبط.'}},
 ];
-PROJECTS.find(p => p.id === 'diriyah').bvs.scenes = BVS_DIRIYAH;
 function bvsHTML(intro){
   return `<div class="bvs">
     <div class="bvs-head">
@@ -470,6 +464,8 @@ function mountBVS(root, scenes, dir){
   })(performance.now());
 }
 mountBVS($('#bvs'), BVS, 'media/bvs');
+$('#bvs-diriyah').innerHTML = bvsHTML({en:'The ad was drawn frame by frame before the shoot. Move across the frame to wipe between the board and the final ad.',ar:'الإعلان انرسم لقطة لقطة قبل التصوير. حرّك على الصورة عشان تقارن بين البورد والإعلان النهائي.'});
+mountBVS($('#bvs-diriyah .bvs'), BVS_DIRIYAH, 'media/bvs-diriyah');
 
 // ---------- 8OZ: two gathering circles that stack into the 8 ----------
 {
@@ -484,6 +480,88 @@ mountBVS($('#bvs'), BVS, 'media/bvs');
               <circle class="f" cx="60" cy="${cy}" r="5" style="transition-delay:${d+.4}s"/>${dots}`;
     };
     svg.innerHTML = ring(52, 0) + ring(148, .5);
-    new IntersectionObserver(([en], o) => { if(en.isIntersecting){ svg.classList.add('in'); o.disconnect(); } }, {threshold:.6}).observe(svg);
+    // draw, hold ~4s, clear, draw again, for as long as it is on screen
+    let timer = 0, on = false;
+    const cycle = () => {
+      svg.classList.add('in');
+      timer = setTimeout(() => { svg.classList.remove('in'); timer = setTimeout(cycle, 1300); }, 6000);
+    };
+    new IntersectionObserver(([en]) => {
+      if(en.isIntersecting && !on){ on = true; if(reduce) svg.classList.add('in'); else cycle(); }
+      else if(!en.isIntersecting && on){ on = false; clearTimeout(timer); svg.classList.remove('in'); }
+    }, {threshold:.6}).observe(svg);
   }
 }
+
+// ---------- storyboard decks: a 3D stack of pages that deals itself, or all pages at once ----------
+function mountDeck(root, pages, alt){
+  const N = pages.length;
+  root.innerHTML = `
+    <div class="deck-head">
+      <h3 class="sub">${bi({en:'From the storyboard deck',ar:'من عرض الستوري بورد'})}</h3>
+      <div class="deck-toggle" role="group" aria-label="View">
+        <button type="button" data-mode="stack" class="on" aria-pressed="true">${bi({en:'Preview',ar:'عرض'})}</button>
+        <button type="button" data-mode="all" aria-pressed="false">${bi({en:'All',ar:'الكل'})}</button>
+        <i aria-hidden="true"></i>
+      </div>
+    </div>
+    <div class="deck-stage">
+      <div class="deck-stack">${pages.map((p,i) => `<button type="button" class="dk" data-i="${i}" aria-label="${alt} ${i+1}"><img src="boards/${p}.jpg" alt="" loading="lazy" draggable="false"></button>`).join('')}</div>
+      <div class="deck-ctrl">
+        <button type="button" class="dk-prev" aria-label="Previous">‹</button>
+        <div class="dk-dots">${pages.map((_,i) => `<button type="button" data-go="${i}" aria-label="${i+1}"></button>`).join('')}</div>
+        <span class="dk-count"></span>
+        <button type="button" class="dk-next" aria-label="Next">›</button>
+      </div>
+    </div>
+    <div class="boards deck-all" hidden>${pages.map(p => `<button type="button" data-zoom="boards/${p}.jpg"><img src="boards/${p}.jpg" alt="${alt}" loading="lazy"></button>`).join('')}</div>`;
+  const stage = root.querySelector('.deck-stage'), all = root.querySelector('.deck-all'), stack = root.querySelector('.deck-stack');
+  const cards = [...root.querySelectorAll('.dk')], dots = [...root.querySelectorAll('[data-go]')];
+  let front = 0, busy = false, userAt = 0, visible = false, last = performance.now();
+  const layout = () => {
+    cards.forEach((c,i) => { const k = (i - front + N) % N; c.style.setProperty('--k', k); c.classList.toggle('front', k === 0); c.classList.toggle('far', k > 3); c.style.zIndex = N - k; });
+    dots.forEach((d,i) => d.classList.toggle('on', i === front));
+    root.querySelector('.dk-count').textContent = `${pad(front+1)} / ${pad(N)}`;
+  };
+  // the front card is thrown off to the side, then slides back in at the bottom of the pile
+  const next = () => {
+    if(busy) return; busy = true;
+    const c = cards[front]; c.classList.add('out');
+    setTimeout(() => { c.classList.add('back'); c.classList.remove('out'); front = (front + 1) % N; layout();
+      requestAnimationFrame(() => requestAnimationFrame(() => { c.classList.remove('back'); busy = false; })); }, 520);
+  };
+  const prev = () => {
+    if(busy) return; busy = true;
+    front = (front - 1 + N) % N; const c = cards[front];
+    c.classList.add('back'); layout(); c.classList.add('in');
+    setTimeout(() => { c.classList.remove('in','back'); busy = false; }, 560);
+  };
+  const touch = () => { userAt = performance.now(); };
+  root.querySelector('.dk-next').addEventListener('click', () => { touch(); next(); });
+  root.querySelector('.dk-prev').addEventListener('click', () => { touch(); prev(); });
+  dots.forEach(d => d.addEventListener('click', () => { touch(); front = +d.dataset.go; layout(); }));
+  cards.forEach(c => c.addEventListener('click', () => { if(c.classList.contains('front') && !moved) openZoom(c.querySelector('img').src); }));
+  // swipe / drag the top card
+  let x0 = null, moved = false;
+  stack.addEventListener('pointerdown', e => { x0 = e.clientX; moved = false; });
+  stack.addEventListener('pointerup', e => {
+    if(x0 === null) return; const dx = e.clientX - x0; x0 = null;
+    if(Math.abs(dx) > 40){ moved = true; touch(); (dx > 0) === (document.documentElement.dir !== 'rtl') ? next() : prev(); }
+  });
+  stack.addEventListener('mouseenter', touch);
+  // Preview / All switch
+  root.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => {
+    const allMode = b.dataset.mode === 'all';
+    root.querySelectorAll('[data-mode]').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
+    root.querySelector('.deck-toggle').classList.toggle('is-all', allMode);
+    stage.hidden = allMode; all.hidden = !allMode;
+  }));
+  new IntersectionObserver(([en]) => { visible = en.isIntersecting; }, {threshold:.4}).observe(stack);
+  setInterval(() => {
+    const now = performance.now();
+    if(visible && !stage.hidden && !reduce && !modal.open && now - userAt > 6000 && now - last > 3200){ last = now; next(); }
+  }, 400);
+  layout();
+}
+mountDeck($('#deck-8oz'), BOARDS_8OZ, '8OZ storyboard page');
+mountDeck($('#deck-diriyah'), BOARDS_DIRIYAH, 'Diriyah Tea storyboard page');
