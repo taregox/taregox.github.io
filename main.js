@@ -287,13 +287,14 @@ const STILLS = [
   [1200,1800,'Mihrab','المحراب'],[1200,1800,'Lights','أضواء'],[1800,1012,'Sunset','غروب'],
   [1200,1800,'Red scarf','الشال الأحمر'],[1440,1800,'Looking up','من تحت'],[1200,1800,'Bouquet','باقة'],
   [1200,1800,'Bride','عروس'],[1800,1200,'Storm','عاصفة'],[1350,1800,'Crosswalk','ممر المشاة'],
+  [1800,1200,'Red flower','وردة حمراء'],
 ];
 const pad = n => String(n).padStart(2,'0');
 const stillsSec = $('#stills'), roll = $('#roll'), rollTrack = $('#rollTrack');
 rollTrack.innerHTML = STILLS.map(([w,h,en,ar],i) => `
   <button class="frame" type="button" data-still="${i}" style="--r:${(w/h).toFixed(3)}">
     <span class="pic"><img src="stills/${pad(i+1)}-s.jpg" alt="${esc(en)}" loading="lazy" width="${w}" height="${h}"></span>
-    <span class="fcap"><b>${pad(i+1)}</b>${bi({en,ar})}</span>
+    <span class="fcap"><b>${pad(i+1)}</b></span>
   </button>`).join('');
 const frames = [...rollTrack.querySelectorAll('.frame')];
 const pinned = () => fine && innerWidth > 900;
@@ -344,7 +345,7 @@ function openStill(i){
     <img src="stills/${pad(stillAt+1)}.jpg" alt="${esc(en)}" width="${w}" height="${h}">
     <div class="lb-bar">
       <button type="button" class="lb-prev" aria-label="Previous">←</button>
-      <span><b>${pad(stillAt+1)}</b> ${bi({en,ar})}</span>
+      <span><b>${pad(stillAt+1)}</b></span>
       <button type="button" class="lb-next" aria-label="Next">→</button>
     </div></div>`;
   modal.classList.add('photo');
