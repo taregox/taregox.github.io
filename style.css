@@ -471,3 +471,6 @@ html[lang=ar] .steps li::after{transform-origin:right}
   .steps li.play{transform:none}
 }
 .steps i span{display:inline;font-size:inherit;color:inherit;line-height:inherit}
+
+/* stop sideways wobble on phones in Arabic (RTL overflow) */
+html{overflow-x:clip}
