@@ -326,7 +326,7 @@ html[dir=rtl] .deck-toggle.is-all i{transform:translateX(-100%)}
 .feature-film.sq video{aspect-ratio:1}
 .story dd.three-wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
 .three-wrap .chip{display:inline-flex;align-items:center;height:34px;padding:0 14px;border:1px solid var(--line);border-radius:99px;font-size:14px;color:var(--ink)}
-.three-wrap .chip.end{border-color:var(--sand);padding:0 12px}
+.three-wrap .chip.end{border-color:var(--sand);padding:0 8px 0 14px;gap:8px;color:var(--sand)}
 .three-wrap .chip img{height:24px}
 .three-wrap .arrow{color:var(--sand)}
 html[dir=rtl] .three-wrap .arrow{transform:scaleX(-1)}
