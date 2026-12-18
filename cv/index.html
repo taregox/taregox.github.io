@@ -1,295 +1,224 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<title>Tarig Creative Lead CV</title>
-<meta name="claude:search" content="A bilingual English and Arabic one-page CV for a Saudi creative director, laid out like a film storyboard sheet. A strip of eight hand-drawn panels shows the whole process from finding a client to getting paid, followed by experience, selected work, a worked insight example and skills. Toggle between English, Arabic or both, and print to A4 PDF.">
+<title>Tarig · CV · Creative Lead & Producer</title>
+<meta name="description" content="CV of Tarig, Creative Lead and Producer based in Saudi Arabia.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE occasion: a confident, crafted CV that reads in ten seconds
-   IDEA a production storyboard sheet: numbered panels, shot notes, sadu border
-   PICTURE an eight-panel strip, the whole job from lead to payment, panels 3 to 7 marked as the core
-   COLOUR storyboard paper white, pencil ink, sadu red as the one field, sand as support
-   TYPE Readex Pro (Latin + Arabic display), IBM Plex Sans Arabic text
-   LAYOUT A4 sheet: red title band, panel strip, two columns below; phones stack to one column */
-:root{color-scheme:light dark;--bg:light-dark(#e9e5de,#141210);--paper:#fbfaf7;--ink:#1b1a18;--soft:#5d5953;--line:#d9d4cb;--red:#b8322a;--red2:#8f241e;--sand:#efe3cf;--sand2:#c9a874}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
+:root{--bg:#0f0d0b;--bg2:#181512;--ink:#f3ede4;--soft:#a89f93;--line:#2c2722;--red:#c8392e;--sand:#d9b98a}
+*{box-sizing:border-box}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:15px/1.5 "IBM Plex Sans Arabic","Readex Pro",system-ui,sans-serif;overflow-x:clip}
-.bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;padding:12px 16px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(6px)}
-.bar button{font:500 15px "Readex Pro",sans-serif;min-height:44px;padding:0 18px;border-radius:22px;border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);background:transparent;color:light-dark(#1b1a18,#f1ede6);cursor:pointer}
-:root[data-theme=dark] .bar button{color:#f1ede6}
-.bar button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
-.bar button:focus-visible{outline:3px solid var(--sand2);outline-offset:2px}
-.bar .hint{width:100%;text-align:center;font-size:13px;color:light-dark(#5d5953,#b5ada2)}
-.sheets{display:grid;gap:28px;justify-items:center;padding:8px 16px 48px}
-.sheet{width:min(210mm,100%);background:var(--paper);color:var(--ink);box-shadow:0 2px 0 rgba(0,0,0,.06),0 18px 40px -20px rgba(0,0,0,.35);display:flex;flex-direction:column}
-.sheet[hidden]{display:none}
-.sadu{height:14px;background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14'%3E%3Cpath d='M0 14 L7 3 L14 14 L21 3 L28 14' fill='none' stroke='%23efe3cf' stroke-width='2'/%3E%3Crect y='0' width='28' height='2' fill='%23111'/%3E%3C/svg%3E") repeat-x}
-.contact a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.4)}
-.cv-eye{display:block;width:64px;height:auto;margin-bottom:10px}
-.head{background:var(--red);color:#fff;padding:22px 28px 20px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;align-items:end}
-.head h1{font:700 clamp(30px,6vw,46px)/1.02 "Readex Pro",sans-serif;letter-spacing:-.02em;margin:0}
-.head .role{font:500 17px/1.3 "Readex Pro",sans-serif;margin:6px 0 0;color:var(--sand)}
-.head .lede{grid-column:1/-1;margin:8px 0 0;max-width:62ch;font-size:15px;color:#fff}
-.contact{list-style:none;margin:0;padding:0;font-size:13px;display:grid;gap:3px;text-align:end}
-.blank{display:inline-block;min-width:9em;border-bottom:1px dashed currentColor;opacity:.85}
-.strip{padding:18px 28px 10px}
-.strip h2,.col h2{font:700 13px/1.2 "Readex Pro",sans-serif;margin:0 0 8px;color:var(--red2)}
-.panels{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
-.p{position:relative;display:flex;flex-direction:column;gap:5px}
-.p .fr{aspect-ratio:4/3;border:1.6px solid var(--ink);border-radius:3px;background:#fff;display:grid;place-items:center}
-.p.core .fr{background:var(--sand)}
-.p svg{width:78%;height:78%;fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.p svg .a{stroke:var(--red)}
-.p b{font:700 12px/1.15 "Readex Pro",sans-serif;display:flex;gap:4px}
-.p b i{font-style:normal;color:var(--red)}
-.p span{font-size:12px;line-height:1.3;color:var(--soft)}
-.core-key{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12px;color:var(--soft)}
-.core-key::before{content:"";width:22px;height:12px;background:var(--sand);border:1.4px solid var(--ink);border-radius:2px}
-.body{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:18px 26px;padding:10px 28px 22px;flex:1}
-.col{display:flex;flex-direction:column;gap:16px}
-.job h3{font:700 17px/1.2 "Readex Pro",sans-serif;margin:0}
-.job .meta{font-size:13px;color:var(--soft);margin:2px 0 6px}
-.job ul,.think ul{margin:0;padding-inline-start:18px;display:grid;gap:4px}
-.work{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.w{border-top:2px solid var(--ink);padding-top:5px}
-.w b{display:block;font:700 14px/1.2 "Readex Pro",sans-serif}
-.w span{font-size:12.5px;line-height:1.35;color:var(--soft);display:block}
-.think{background:var(--ink);color:#f4efe6;border-radius:4px;padding:14px 16px}
-.think h2{color:var(--sand2)!important}
-.think .q{font:500 16px/1.35 "Readex Pro",sans-serif;margin:0 0 4px}
-.think .lbl{font-size:12px;color:var(--sand2);margin:8px 0 1px}
-.think p{margin:0;font-size:13.5px}
-.skills{display:grid;gap:8px}
-.sk b{font:700 13px "Readex Pro",sans-serif;display:block}
-.sk span{font-size:13px;color:var(--soft)}
-.tags{display:flex;flex-wrap:wrap;gap:5px}
-.tags span{font-size:12.5px;padding:2px 8px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
-.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:8px 28px 10px;border-top:1px solid var(--line);font-size:12px;color:var(--soft)}
-.note{font-size:13px;text-align:center;color:light-dark(#5d5953,#b5ada2);max-width:60ch;margin:0 auto;padding:0 16px}
-[dir=rtl]{font-family:"IBM Plex Sans Arabic","Readex Pro",sans-serif}
-[dir=rtl] .contact{text-align:start}
-[dir=rtl] .head h1{letter-spacing:0}
-@media(max-width:720px){.panels{grid-template-columns:repeat(4,minmax(0,1fr))}.body{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.head{grid-template-columns:minmax(0,1fr);padding:20px 18px}.contact{text-align:start}[dir=rtl] .contact{text-align:start}.strip,.body,.foot{padding-left:18px;padding-right:18px}.work{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:380px){.panels{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@page{size:A4;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Readex Pro",system-ui,sans-serif;overflow-x:clip}
+html[lang=ar] body{line-height:1.85}
+html[lang=en] [data-l=ar],html[lang=ar] [data-l=en]{display:none}
+a{color:inherit}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 24px;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top a.back{text-decoration:none;color:var(--soft);font-size:14px;display:flex;align-items:center;gap:10px}
+.top a.back img{height:22px}
+.top .act{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.btn{font:500 14px "Readex Pro",sans-serif;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:20px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;text-decoration:none;transition:border-color .25s,color .25s}
+.btn:hover,.btn:focus-visible{border-color:var(--sand);color:var(--sand)}
+.btn.pri{background:var(--sand);border-color:var(--sand);color:#15120f}
+.btn.pri:hover{background:#e6cda5;color:#15120f}
+.btn svg{width:16px;height:16px}
+
+.cv{max-width:880px;margin:0 auto;padding:64px 24px 96px}
+.head{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end;padding-bottom:36px;border-bottom:1px solid var(--line)}
+.head img{height:44px;margin-bottom:18px;display:block}
+h1{font-size:clamp(40px,7vw,72px);line-height:1;margin:0;font-weight:700}
+.role{color:var(--sand);font-size:clamp(17px,2vw,21px);margin:12px 0 0;font-weight:500}
+.contact{list-style:none;margin:0;padding:0;font-size:14px;color:var(--soft);text-align:end}
+.contact li{margin:2px 0}
+.contact a{text-decoration:none;border-bottom:1px solid transparent}
+.contact a:hover{color:var(--sand);border-color:var(--sand)}
+.contact bdi{direction:ltr}
+
+.sum{font-size:clamp(17px,1.9vw,20px);color:#ddd5ca;margin:36px 0 0;max-width:62ch}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin:40px 0 0;border-block:1px solid var(--line)}
+.stats div{padding:22px 18px 22px 0;color:var(--soft);font-size:13px;line-height:1.45}
+.stats div+div{padding-inline-start:18px;border-inline-start:1px solid var(--line)}
+html[lang=ar] .stats div{padding:22px 0 22px 18px}
+html[lang=ar] .stats div+div{padding-inline-start:18px}
+.stats b{display:block;font-size:clamp(24px,3.2vw,36px);color:var(--ink);line-height:1.15;margin-bottom:6px;font-variant-numeric:tabular-nums}
+.stats div:first-child b{color:var(--sand)}
+
+h2{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--sand);font-weight:500;margin:64px 0 22px}
+html[lang=ar] h2{letter-spacing:0;font-size:16px}
+
+.jobs{list-style:none;margin:0;padding:0;position:relative}
+.jobs::before{content:'';position:absolute;inset-block:8px 8px;inset-inline-start:5px;width:1px;background:var(--line)}
+.job{position:relative;padding-inline-start:36px;margin-bottom:38px}
+.job:last-child{margin-bottom:0}
+.job::before{content:'';position:absolute;inset-inline-start:0;top:8px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--soft)}
+.job.now::before{border-color:var(--red);background:var(--red)}
+.job h3{font-size:19px;margin:0;line-height:1.35}
+.job .meta{color:var(--soft);font-size:14px;margin:4px 0 10px}
+.job .meta b{color:var(--sand);font-weight:500}
+.job ul{margin:0;padding-inline-start:18px;color:#ddd5ca}
+.job li{margin:0 0 6px}
+.job li::marker{color:var(--sand)}
+.clients{font-size:14px;color:var(--soft);margin-top:10px}
+
+.skills{display:grid;grid-template-columns:repeat(2,1fr);gap:28px 48px}
+.skills h4{margin:0 0 10px;font-size:15px;font-weight:500}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:13px;padding:5px 12px;border:1px solid var(--line);border-radius:999px;color:#ddd5ca;line-height:1.5}
+
+.edu{display:grid;grid-template-columns:1fr 1fr;gap:28px 48px}
+.edu p{margin:0;color:#ddd5ca}
+.edu .s{color:var(--soft);font-size:14px;margin-top:4px}
+.foot{margin-top:72px;padding-top:24px;border-top:1px solid var(--line);color:var(--soft);font-size:14px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.foot a{color:var(--sand)}
+
+@media (max-width:720px){
+  .head{grid-template-columns:1fr}
+  .contact{text-align:start}
+  .stats{grid-template-columns:1fr 1fr}
+  .stats div:nth-child(3){padding-inline-start:0;border-inline-start:0}
+  .stats div:nth-child(n+3){border-top:1px solid var(--line)}
+  html[lang=ar] .stats div:nth-child(3){padding-inline-start:0}
+  .skills,.edu{grid-template-columns:1fr}
+  .top{padding:12px 16px}
+  .top .act .btn:not(.pri):not(#lang){display:none}
+}
+
 @media print{
-  html,body{background:#fff}
-  .bar,.note{display:none!important}
-  .sheets{padding:0;gap:0;display:block}
-  .sheet,.sheet[hidden]{display:flex!important;width:210mm;height:297mm;box-shadow:none;break-after:page;overflow:hidden}
-  .panels{grid-template-columns:repeat(8,minmax(0,1fr))}
-  .body{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}
-  .head{grid-template-columns:minmax(0,1fr) auto}
-  .work{grid-template-columns:repeat(2,minmax(0,1fr))}
-  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  @page{size:A4;margin:14mm}
+  :root{--bg:#fff;--ink:#111;--soft:#555;--line:#ccc;--sand:#8a6a3a}
+  body{font-size:12px}
+  .top,.foot .no-print{display:none}
+  .cv{padding:0;max-width:none}
+  .head img{filter:invert(1)}
+  .sum,.job ul,.tags span,.edu p{color:#222}
+  h2{margin:28px 0 12px}
+  .job{break-inside:avoid;margin-bottom:20px}
 }
 </style>
 </head>
 <body>
-<div class="bar" role="toolbar" aria-label="Language">
-  <button id="b-en" data-v="en" aria-pressed="true">English</button>
-  <button id="b-ar" data-v="ar" aria-pressed="false">عربي</button>
-  <button id="b-both" data-v="both" aria-pressed="false">Both / الاثنين</button>
-  <div class="hint">Draft. Dashed lines are details for Tarig to fill in. Printing always gives both pages on A4.</div>
-</div>
 
-<main class="sheets">
+<header class="top">
+  <a class="back" href="../"><img src="../logo-white.svg" alt=""><span data-l="en">← Portfolio</span><span data-l="ar">→ الأعمال</span></a>
+  <div class="act">
+    <button class="btn" id="lang" type="button"><span data-l="en">عربي</span><span data-l="ar">English</span></button>
+    <a class="btn pri" href="Tarig-CV-EN.pdf" download data-l="en"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>Download PDF</a>
+    <a class="btn pri" href="Tarig-CV-AR.pdf" download data-l="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>تحميل PDF</a>
+    <a class="btn" href="Tarig-CV-AR.pdf" download data-l="en">Arabic PDF</a>
+    <a class="btn" href="Tarig-CV-EN.pdf" download data-l="ar">PDF إنجليزي</a>
+  </div>
+</header>
 
-<!-- ENGLISH -->
-<article class="sheet" id="en" lang="en" dir="ltr">
-  <div class="sadu"></div>
-  <header class="head">
+<main class="cv">
+
+  <section class="head">
     <div>
-      <img class="cv-eye" src="../logo-white.svg" alt="">
-      <h1>Tarig <span class="blank" aria-label="surname">&nbsp;</span></h1>
-      <p class="role">Creative Lead &amp; Producer · from insight to invoice</p>
+      <img src="../logo-white.svg" alt="">
+      <h1><span data-l="en">Tarig</span><span data-l="ar">طارق</span></h1>
+      <p class="role"><span data-l="en">Creative Lead & Producer</span><span data-l="ar">قائد إبداعي ومنتج</span></p>
     </div>
     <ul class="contact">
-      <li>Phone <a href="tel:+966570898218" dir="ltr">+966 57 089 8218</a> · WhatsApp <a href="https://wa.me/966547581838" dir="ltr">+966 54 758 1838</a></li>
-      <li>Email <a href="mailto:taregox@gmail.com">taregox@gmail.com</a></li>
-      <li>LinkedIn <a href="https://www.linkedin.com/in/tarigox/">linkedin.com/in/tarigox</a></li>
-      <li>Portfolio <a href="https://taregox.github.io/">taregox.github.io</a></li>
-      <li>Jeddah / Riyadh, Saudi Arabia</li>
+      <li><span data-l="en">Jeddah, Saudi Arabia</span><span data-l="ar">جدة، السعودية</span></li>
+      <li><a href="tel:+966570898218"><bdi>+966 57 089 8218</bdi></a></li>
+      <li><a href="mailto:taregox@gmail.com">taregox@gmail.com</a></li>
+      <li><a href="https://www.linkedin.com/in/tarigox/" target="_blank" rel="noopener">linkedin.com/in/tarigox</a></li>
+      <li><a href="../">taregox.github.io</a></li>
     </ul>
-    <p class="lede">Founder of FPRINT · بصمة, a Saudi creative production house, sold in 2026. I find the cultural truth behind a brand, sell the idea, direct the shoot and deliver work that gets people talking or buying. I have run every step myself, from the first cold call to the final payment, and I understand the business behind the creative.</p>
-  </header>
-
-  <section class="strip" aria-label="How I work">
-    <h2>The whole job, panel by panel</h2>
-    <div class="panels" id="panels-en"></div>
-    <div class="core-key">Where I do my best work: insight, pitch, pre-production and the shoot</div>
   </section>
 
-  <section class="body">
-    <div class="col">
-      <div class="job">
-        <h2>Experience</h2>
-        <h3>Founder &amp; Creative Lead, FPRINT · بصمة</h3>
-        <p class="meta"><span class="blank" style="min-width:4em">&nbsp;</span> – 2026 · Jeddah &amp; Riyadh · company acquired</p>
-        <ul>
-          <li><b>Collected 70K+ SAR in cash in about 6 months</b>, from ideas I pitched that clients said yes to and paid for.</li>
-          <li>Ran the full pipeline: lead generation, sales, strategy, creative, production, post and delivery, through to client payment.</li>
-          <li>Built a 209-business outreach system across Jeddah and Riyadh, ranked by hiring signals and selling seasons (White Friday, Ramadan, the Asian Cup).</li>
-          <li>Wrote culture-led concepts for Saudi brands and pitched them through creative decks, mood boards and storyboards that clients approved.</li>
-          <li>Directed and produced shoots: casting, location scouting, lighting and blocking, drone and low-light work, crew and DOP direction, drone permits.</li>
-          <li>Edited and graded final films in every format (9:16, 1:1, 4:3, 16:9) and used AI tools to extend what a small crew can shoot.</li>
-        </ul>
-      </div>
-      <div>
-        <h2>Selected work</h2>
-        <div class="work" id="work-en"></div>
-      </div>
-    </div>
-    <div class="col">
-      <div class="think">
-        <h2>How I think: one example</h2>
-        <p class="lbl">Brief</p><p>8OZ Coffee, winter campaign.</p>
-        <p class="lbl">Insight</p><p class="q">Saudis don't do winter alone. The cold is just an excuse to sit closer.</p>
-        <p class="lbl">Idea</p><p><b>"Enter the circle."</b> Girls gathered in a chalet, guys around a fire in the desert. We cut between the two circles until the camera rises and they form an 8.</p>
-      </div>
-      <div class="skills">
-        <h2>What I bring</h2>
-        <div class="sk"><b>Strategy</b><span>Cultural insight, consumer research, creative pitch decks</span></div>
-        <div class="sk"><b>Pre-production</b><span>Mood boards, storyboards, casting, location scouting, shot lists</span></div>
-        <div class="sk"><b>Production</b><span>Directing, producing, lighting and blocking, working with the DOP</span></div>
-        <div class="sk"><b>Post</b><span>Editing, colour grading, AI-assisted VFX</span></div>
-        <div class="sk"><b>Business</b><span>Lead generation, sales, pricing, client management</span></div>
-      </div>
-      <div>
-        <h2>Tools &amp; languages</h2>
-        <div class="tags"><span>Premiere Pro</span><span>DaVinci Resolve</span><span>Adobe Audition</span><span>Lightroom</span><span>Higgsfield AI</span><span>Claude AI</span><span>Claude Code</span><span>Arabic, native</span><span>English</span><span>Japanese</span></div>
-      </div>
-      <div>
-        <h2>Education</h2>
-        <p style="margin:0;font-size:13px"><span class="blank">&nbsp;</span></p>
-      </div>
-    </div>
-  </section>
-  <footer class="foot"><span>Showreel and full case studies on request</span><span>1 / 2</span></footer>
-</article>
+  <p class="sum"><span data-l="en">Creative lead and producer with 5 years in Saudi advertising and content. I find the insight, pitch it, and run it all the way to delivery. My specialty is organic content: work that earns attention without paid ads, builds awareness, and sells.</span><span data-l="ar">قائد إبداعي ومنتج بخبرة 5 سنوات في الإعلان والمحتوى في السعودية. ألقى الإنسايت، أعرضه، وأديره لين التسليم. تخصصي المحتوى العضوي: شغل يجذب الانتباه بدون إعلانات مدفوعة، يبني الوعي، ويبيع.</span></p>
 
-<!-- ARABIC -->
-<article class="sheet" id="ar" lang="ar" dir="rtl" hidden>
-  <div class="sadu"></div>
-  <header class="head">
-    <div>
-      <img class="cv-eye" src="../logo-white.svg" alt="">
-      <h1>طارق <span class="blank" aria-label="اسم العائلة">&nbsp;</span></h1>
-      <p class="role">قائد إبداعي ومنتج · من الفكرة إلى الفاتورة</p>
-    </div>
-    <ul class="contact">
-      <li>الجوال <a href="tel:+966570898218" dir="ltr">+966 57 089 8218</a> · واتساب <a href="https://wa.me/966547581838" dir="ltr">+966 54 758 1838</a></li>
-      <li>البريد <a href="mailto:taregox@gmail.com">taregox@gmail.com</a></li>
-      <li>لينكدإن <a href="https://www.linkedin.com/in/tarigox/" dir="ltr">linkedin.com/in/tarigox</a></li>
-      <li>الأعمال <a href="https://taregox.github.io/" dir="ltr">taregox.github.io</a></li>
-      <li>جدة / الرياض، السعودية</li>
-    </ul>
-    <p class="lede">مؤسس بصمة · FPRINT، بيت إنتاج إبداعي سعودي تم بيعه في 2026. ألاقي الحقيقة الثقافية ورا البراند، أبيع الفكرة، أخرج التصوير، وأسلّم شغل يخلي الناس تتكلم أو تشتري. اشتغلت على كل خطوة بنفسي، من أول اتصال لين آخر دفعة، وأفهم البزنس اللي ورا الإبداع.</p>
-  </header>
+  <div class="stats">
+    <div><b>$120K</b><span data-l="en">in sales for one client, in the ad's launch month</span><span data-l="ar">مبيعات لعميل واحد، في شهر إطلاق الإعلان</span></div>
+    <div><b><span data-l="en">10M</span><span data-l="ar">10 مليون</span></b><span data-l="en">total views, mostly organic</span><span data-l="ar">مشاهدة إجمالية، أغلبها عضوية</span></div>
+    <div><b><span data-l="en">70K+ SAR</span><span data-l="ar">+70 ألف ريال</span></b><span data-l="en">collected at FPRINT in ~7 months, no paid ads</span><span data-l="ar">تحصيل في بصمة خلال 7 شهور تقريباً، بدون إعلانات</span></div>
+    <div><b>50+</b><span data-l="en">concepts pitched to 50 brands</span><span data-l="ar">فكرة عرضتها على 50 براند</span></div>
+  </div>
 
-  <section class="strip" aria-label="طريقة شغلي">
-    <h2>الشغل كامل، لقطة لقطة</h2>
-    <div class="panels" id="panels-ar"></div>
-    <div class="core-key">أقوى مراحلي: الرؤية، العرض، ما قبل التصوير، والتصوير</div>
-  </section>
+  <h2><span data-l="en">Experience</span><span data-l="ar">الخبرات</span></h2>
+  <ol class="jobs">
+    <li class="job now">
+      <h3><span data-l="en">Founder & Creative Lead · FPRINT</span><span data-l="ar">المؤسس والقائد الإبداعي · بصمة</span></h3>
+      <p class="meta"><span data-l="en">Jeddah & Riyadh · 2026 – Nov 2026 · <b>acquired</b></span><span data-l="ar">جدة والرياض · 2026 – نوفمبر 2026 · <b>تم الاستحواذ</b></span></p>
+      <ul>
+        <li><span data-l="en">Built the whole organic client-acquisition funnel: lead lists of 209 businesses, outreach, sales scripts and pitch decks.</span><span data-l="ar">بنيت مسار جلب العملاء العضوي كامل: قوائم 209 منشأة، التواصل، نصوص البيع، والعروض.</span></li>
+        <li><span data-l="en">Collected 70K+ SAR in about 7 months with no paid ads, then exited through an acquisition.</span><span data-l="ar">حصّلت أكثر من 70 ألف ريال خلال 7 شهور تقريباً بدون إعلانات مدفوعة، وبعدها تم الاستحواذ على الشركة.</span></li>
+        <li><span data-l="en">Ran every stage myself: insight, concept, copy, pitch, storyboard, casting, locations, direction, shoot, edit, delivery.</span><span data-l="ar">أدرت كل مرحلة بنفسي: الإنسايت، الفكرة، النص، العرض، الستوري بورد، الكاستنج، المواقع، الإخراج، التصوير، المونتاج، والتسليم.</span></li>
+      </ul>
+      <p class="clients"><span data-l="en">8OZ Coffee · Diriyah Tea · Ibham Real Estate · Rakza · Thamania · MyCorner · Ball Press · Strike · TNT</span><span data-l="ar">8OZ كوفي · شاي الدرعية · إبهام العقارية · ركزة · ثمانية · MyCorner · Ball Press · Strike · TNT</span></p>
+    </li>
+    <li class="job">
+      <h3><span data-l="en">Co-op Trainee · Rawasi Al-Amal</span><span data-l="ar">متدرب تعاوني · رواسي الأمل</span></h3>
+      <p class="meta"><span data-l="en">Jeddah · 2025 · 8 months</span><span data-l="ar">جدة · 2025 · 8 شهور</span></p>
+    </li>
+    <li class="job">
+      <h3><span data-l="en">Photographer & Video Editor</span><span data-l="ar">مصور ومونتير</span></h3>
+      <p class="meta"><span data-l="en">Abha · 2023 – 2024 · 1 year</span><span data-l="ar">أبها · 2023 – 2024 · سنة</span></p>
+      <ul><li><span data-l="en">Shot and edited photo and video content for brands and social channels.</span><span data-l="ar">تصوير ومونتاج محتوى فوتوغرافي ومرئي للبراندات ومنصات التواصل.</span></li></ul>
+    </li>
+    <li class="job">
+      <h3><span data-l="en">Photographer · NAPTA, advertising & media agency</span><span data-l="ar">مصور · نبتة، وكالة دعاية وإعلان</span></h3>
+      <p class="meta"><span data-l="en">2022 · 6 months · part-time while studying</span><span data-l="ar">2022 · 6 شهور · دوام جزئي أثناء الدراسة</span></p>
+    </li>
+  </ol>
 
-  <section class="body">
-    <div class="col">
-      <div class="job">
-        <h2>الخبرة</h2>
-        <h3>المؤسس والقائد الإبداعي، بصمة · FPRINT</h3>
-        <p class="meta"><span class="blank" style="min-width:4em">&nbsp;</span> – 2026 · جدة والرياض · تم الاستحواذ على الشركة</p>
-        <ul>
-          <li><b>حصّلت أكثر من 70 ألف ريال نقداً خلال 6 شهور تقريباً</b>، من أفكار عرضتها على العملاء وقالوا لها نعم ودفعوا عليها.</li>
-          <li>أدرت المسار كامل: جلب العملاء، البيع، الاستراتيجية، الإبداع، الإنتاج، المونتاج والتسليم، لين استلام الدفعة.</li>
-          <li>بنيت نظام تواصل مع 209 نشاط تجاري في جدة والرياض، مرتب حسب إشارات التوظيف ومواسم البيع (الجمعة البيضاء، رمضان، كأس آسيا).</li>
-          <li>كتبت أفكار نابعة من الثقافة السعودية للبراندات، وعرضتها بعروض إبداعية ومود بورد وستوري بورد واعتمدها العملاء.</li>
-          <li>أخرجت وأنتجت التصوير: الكاستنج، استكشاف المواقع، الإضاءة والبلوكنج، الدرون والتصوير الليلي، توجيه الطاقم ومدير التصوير، تصاريح الدرون.</li>
-          <li>مونتاج وتلوين الأفلام النهائية بكل المقاسات (9:16، 1:1، 4:3، 16:9)، واستخدام أدوات الذكاء الاصطناعي لتوسيع إمكانيات الطاقم الصغير.</li>
-        </ul>
-      </div>
-      <div>
-        <h2>أعمال مختارة</h2>
-        <div class="work" id="work-ar"></div>
-      </div>
-    </div>
-    <div class="col">
-      <div class="think">
-        <h2>كيف أفكر: مثال واحد</h2>
-        <p class="lbl">البريف</p><p>8OZ كوفي، حملة الشتاء.</p>
-        <p class="lbl">الرؤية</p><p class="q">حنّا السعوديين ما نشتّي لحالنا. البرد مجرد عذر عشان نقرب من بعض.</p>
-        <p class="lbl">الفكرة</p><p><b>«ادخل الدايرة.»</b> بنات في جلسة شاليه، وشباب حول النار في البر. نقطع بين الدايرتين لين تطلع الكاميرا فوق ونكتشف إنهم يرسمون 8.</p>
-      </div>
-      <div class="skills">
-        <h2>وش أضيف</h2>
-        <div class="sk"><b>الاستراتيجية</b><span>الرؤى الثقافية، فهم المستهلك، العروض الإبداعية</span></div>
-        <div class="sk"><b>ما قبل التصوير</b><span>مود بورد، ستوري بورد، كاستنج، استكشاف مواقع، قوائم لقطات</span></div>
-        <div class="sk"><b>التصوير</b><span>الإخراج، الإنتاج، الإضاءة والبلوكنج، العمل مع مدير التصوير</span></div>
-        <div class="sk"><b>ما بعد التصوير</b><span>مونتاج، تلوين، مؤثرات بالذكاء الاصطناعي</span></div>
-        <div class="sk"><b>البزنس</b><span>جلب العملاء، البيع، التسعير، إدارة العملاء</span></div>
-      </div>
-      <div>
-        <h2>الأدوات واللغات</h2>
-        <div class="tags"><span>Premiere Pro</span><span>DaVinci Resolve</span><span>Adobe Audition</span><span>Lightroom</span><span>Higgsfield AI</span><span>Claude AI</span><span>Claude Code</span><span>العربية، الأم</span><span>الإنجليزية</span><span>اليابانية</span></div>
-      </div>
-      <div>
-        <h2>التعليم</h2>
-        <p style="margin:0;font-size:13px"><span class="blank">&nbsp;</span></p>
-      </div>
-    </div>
-  </section>
-  <footer class="foot"><span>الشوريل ودراسات الحالة كاملة عند الطلب</span><span>2 / 2</span></footer>
-</article>
+  <h2><span data-l="en">Track record</span><span data-l="ar">السجل</span></h2>
+  <ol class="jobs">
+    <li class="job"><h3><span data-l="en">~12 campaigns and content funnels, paid and organic</span><span data-l="ar">قرابة 12 حملة ومسار محتوى، مدفوعة وعضوية</span></h3>
+      <p class="meta"><span data-l="en">Content for attention, for awareness, and for sales. Led end to end, mostly on my own.</span><span data-l="ar">محتوى للانتباه، وللوعي، وللمبيعات. أدرتها من البداية للنهاية، وأغلبها بنفسي.</span></p></li>
+    <li class="job"><h3><span data-l="en">Diriyah Tea · National Day</span><span data-l="ar">شاي الدرعية · اليوم الوطني</span></h3>
+      <p class="meta"><span data-l="en">Three National Day habits (the crowds, the offers, wearing green) tied to one brand line.</span><span data-l="ar">ثلاث عادات في اليوم الوطني (الزحمة، العروض، لبس الأخضر) مربوطة بجملة وحدة للبراند.</span></p></li>
+    <li class="job"><h3><span data-l="en">8OZ Coffee · Winter</span><span data-l="ar">8OZ كوفي · الشتاء</span></h3>
+      <p class="meta"><span data-l="en">Winter outings always end in a circle; two circles make an 8. Pitched, boarded, cast, shot as DOP and edited.</span><span data-l="ar">طلعات الشتاء دايم تنتهي بدايرة، ودايرتين تصير 8. العرض، البورد، الكاستنج، التصوير كمدير تصوير، والمونتاج.</span></p></li>
+  </ol>
 
+  <h2><span data-l="en">Skills & tools</span><span data-l="ar">المهارات والأدوات</span></h2>
+  <div class="skills">
+    <div><h4><span data-l="en">Creative</span><span data-l="ar">الإبداع</span></h4><div class="tags">
+      <span data-l="en">Creative direction</span><span data-l="ar">الإدارة الإبداعية</span>
+      <span data-l="en">Consumer insight</span><span data-l="ar">رؤية المستهلك</span>
+      <span data-l="en">Copywriting AR / EN</span><span data-l="ar">كتابة النصوص عربي / إنجليزي</span>
+      <span data-l="en">Organic content strategy</span><span data-l="ar">استراتيجية المحتوى العضوي</span>
+      <span data-l="en">Content funnels</span><span data-l="ar">مسارات المحتوى</span>
+      <span data-l="en">Storyboards</span><span data-l="ar">الستوري بورد</span></div></div>
+    <div><h4><span data-l="en">Production</span><span data-l="ar">الإنتاج</span></h4><div class="tags">
+      <span data-l="en">Directing</span><span data-l="ar">الإخراج</span>
+      <span data-l="en">Producing</span><span data-l="ar">الإنتاج</span>
+      <span data-l="en">Cinematography</span><span data-l="ar">التصوير السينمائي</span>
+      <span data-l="en">Photography</span><span data-l="ar">التصوير الفوتوغرافي</span>
+      <span data-l="en">Casting & locations</span><span data-l="ar">الكاستنج والمواقع</span>
+      <span data-l="en">Editing & grading</span><span data-l="ar">المونتاج والتلوين</span></div></div>
+    <div><h4><span data-l="en">Business</span><span data-l="ar">البزنس</span></h4><div class="tags">
+      <span data-l="en">Pitching</span><span data-l="ar">العروض الإبداعية</span>
+      <span data-l="en">Client acquisition</span><span data-l="ar">جلب العملاء</span>
+      <span data-l="en">Sales scripts</span><span data-l="ar">نصوص البيع</span>
+      <span data-l="en">Pricing & budgets</span><span data-l="ar">التسعير والميزانيات</span></div></div>
+    <div><h4><span data-l="en">Tools</span><span data-l="ar">الأدوات</span></h4><div class="tags">
+      <span>Premiere Pro</span><span>DaVinci Resolve</span><span>Audition</span><span>Lightroom</span><span>Higgsfield AI</span><span>Claude AI</span><span>Claude Code</span></div></div>
+  </div>
+
+  <h2><span data-l="en">Education & languages</span><span data-l="ar">التعليم واللغات</span></h2>
+  <div class="edu">
+    <div><p><span data-l="en">B.Sc. Electrical Engineering, power generation & distribution</span><span data-l="ar">بكالوريوس هندسة كهربائية، توليد وتوزيع الطاقة</span></p>
+      <p class="s"><span data-l="en">Honors · graduation project among the highest rated</span><span data-l="ar">مرتبة الشرف · مشروع تخرج من الأعلى تقييماً</span></p></div>
+    <div><p><span data-l="en">Arabic (native) · English (fluent) · Japanese</span><span data-l="ar">العربية (الأم) · الإنجليزية (بطلاقة) · اليابانية</span></p></div>
+  </div>
+
+  <div class="foot"><span>© 2026 Tarig · OX</span><a class="no-print" href="../"><span data-l="en">See the work →</span><span data-l="ar">شوف الأعمال ←</span></a></div>
 </main>
-<p class="note">Selected-work entries come from project files in Tarig's folder; whether each one was a produced job or a pitch still needs confirming.</p>
 
 <script>
 {
-const icons = {
-  lead:'<circle cx="24" cy="24" r="15"/><circle cx="24" cy="24" r="8"/><circle class="a" cx="24" cy="24" r="2"/><path class="a" d="M24 24 L40 9 M36 8 L40 9 L39 13"/>',
-  close:'<path d="M6 26 L14 18 L22 21 L30 16 L42 26"/><path d="M14 18 L24 30 Q27 33 30 30 L36 24"/><path class="a" d="M20 34 L24 30 M24 37 L28 33"/>',
-  insight:'<path d="M24 8 Q35 8 35 19 Q35 25 29 29 L29 34 L19 34 L19 29 Q13 25 13 19 Q13 8 24 8Z"/><path d="M20 39 L28 39"/><path class="a" d="M24 14 L24 22 M20 18 L28 18"/>',
-  pitch:'<rect x="7" y="8" width="34" height="22" rx="2"/><path d="M24 30 L24 38 M17 40 L24 34 L31 40"/><path class="a" d="M12 24 L19 18 L25 22 L35 13"/>',
-  board:'<rect x="5" y="9" width="17" height="13" rx="1"/><rect x="26" y="9" width="17" height="13" rx="1"/><rect x="5" y="27" width="17" height="13" rx="1"/><rect x="26" y="27" width="17" height="13" rx="1"/><path class="a" d="M9 19 L13 14 L17 19 M31 35 Q34 30 38 34"/>',
-  cast:'<circle cx="16" cy="15" r="5"/><path d="M7 34 Q7 23 16 23 Q25 23 25 34"/><path class="a" d="M36 10 Q43 10 43 17 Q43 23 36 31 Q29 23 29 17 Q29 10 36 10Z"/><circle class="a" cx="36" cy="17" r="2.5"/>',
-  shoot:'<rect x="6" y="18" width="24" height="16" rx="2"/><path d="M30 23 L40 18 L40 34 L30 29"/><circle cx="14" cy="14" r="4"/><circle cx="23" cy="14" r="4"/><path class="a" d="M37 6 L33 11 M43 10 L38 13"/>',
-  paid:'<circle cx="18" cy="24" r="12"/><circle cx="18" cy="24" r="3"/><path d="M18 12 L18 15 M18 33 L18 36 M6 24 L9 24 M27 24 L30 24"/><circle class="a" cx="36" cy="30" r="7"/><path class="a" d="M36 26 L36 34 M33 28 Q36 26 39 28"/>'
-};
-const steps = {
-  en:[['lead','Find','Lead lists, outreach, first call'],['close','Close','Price, negotiate, sign'],['insight','Insight','The cultural truth to build on'],['pitch','Pitch','A deck the client says yes to'],['board','Board','Mood board and storyboard'],['cast','Cast & scout','Talent, locations, permits'],['shoot','Direct','Lighting, blocking, the shoot'],['paid','Deliver','Edit, grade, deliver, get paid']],
-  ar:[['lead','الوصول','قوائم العملاء، التواصل، أول اتصال'],['close','الإغلاق','التسعير، التفاوض، العقد'],['insight','الرؤية','الحقيقة الثقافية اللي نبني عليها'],['pitch','العرض','عرض يقول له العميل: تم'],['board','البورد','مود بورد وستوري بورد'],['cast','الكاستنج والمواقع','الممثلين، المواقع، التصاريح'],['shoot','الإخراج','الإضاءة، البلوكنج، التصوير'],['paid','التسليم','مونتاج، تلوين، تسليم، تحصيل']]
-};
-const work = {
-  en:[['8OZ Coffee','Winter campaign "Enter the circle": insight, storyboard, two-version 30s film'],['Diriyah Tea','National Day film, square and 4:3 cuts'],['Ball Press','Series of product ads: founder story, kinetic, "I hate this ball"'],['RAKZA & IBHAM','Real-estate content plan and calendar'],['Urban Roastery','Creative pitch for a specialty coffee brand'],['Brostish','Content management proposal']],
-  ar:[['8OZ كوفي','حملة الشتاء «ادخل الدايرة»: الرؤية، الستوري بورد، فيلم 30 ثانية بنسختين'],['شاي الدرعية','إعلان اليوم الوطني بمقاس مربع و4:3'],['Ball Press','سلسلة إعلانات منتج: قصة المؤسس، كاينتك، «أكره هالكورة»'],['ركزة وإبهام','خطة وجدول محتوى عقاري'],['Urban Roastery','عرض إبداعي لبراند قهوة مختصة'],['بروستيش','عرض إدارة محتوى']]
-};
-const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const ar = n => n.toLocaleString('ar-SA');
-for (const L of ['en','ar']) {
-  document.getElementById('panels-'+L).innerHTML = steps[L].map(([k,t,d],i) =>
-    `<div class="p${i>=2&&i<=6?' core':''}"><div class="fr"><svg viewBox="0 0 48 48" aria-hidden="true">${icons[k]}</svg></div><b><i>${L==='ar'?ar(i+1):i+1}</i>${esc(t)}</b><span>${esc(d)}</span></div>`).join('');
-  document.getElementById('work-'+L).innerHTML = work[L].map(([t,d]) =>
-    `<div class="w"><b>${esc(t)}</b><span>${esc(d)}</span></div>`).join('');
-}
-const btns = [...document.querySelectorAll('.bar button')];
-const show = v => {
-  document.getElementById('en').hidden = v === 'ar';
-  document.getElementById('ar').hidden = v === 'en';
-  btns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === v)));
-  try { localStorage.setItem('cv-lang', v); } catch (e) {}
-};
-btns.forEach(b => b.addEventListener('click', () => show(b.dataset.v)));
-let saved = null;
-try { saved = localStorage.getItem('cv-lang'); } catch (e) {}
-show(saved || 'en');
+  const h = document.documentElement, q = new URLSearchParams(location.search).get('lang');
+  const set = l => { h.lang = l; h.dir = l === 'ar' ? 'rtl' : 'ltr'; try{ localStorage.setItem('lang', l); }catch(e){} };
+  let saved = null; try{ saved = localStorage.getItem('lang'); }catch(e){}
+  set(q || saved || 'en');
+  document.getElementById('lang').addEventListener('click', () => set(h.lang === 'ar' ? 'en' : 'ar'));
 }
 </script>
 </body>
