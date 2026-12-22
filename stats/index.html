@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Portfolio visits</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f0d0b;--bg2:#181512;--ink:#f3ede4;--soft:#a89f93;--line:#2c2722;--sand:#d9b98a;--live:#5fc27e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Readex Pro",system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:40px 20px 60px}
+h1{font-size:26px;font-weight:500;margin:0 0 28px}
+h2{font-size:16px;font-weight:500;margin:40px 0 14px}
+.now{display:flex;align-items:baseline;gap:14px;margin-bottom:30px}
+.now b{font-size:72px;font-weight:500;line-height:1;color:var(--live);font-variant-numeric:tabular-nums}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line)}
+.nums div{padding:18px 0}
+.nums b{display:block;font-size:32px;font-weight:500;font-variant-numeric:tabular-nums}
+.nums span,.now span,p{color:var(--soft);font-size:14px}
+.bars{display:flex;align-items:flex-end;gap:3px;height:170px;border-bottom:1px solid var(--line)}
+.bars button{flex:1;height:100%;padding:0;border:0;background:none;display:flex;align-items:flex-end;cursor:pointer}
+.bars i{display:block;width:100%;background:var(--sand);border-radius:3px 3px 0 0;min-height:1px;opacity:.75}
+.bars button:hover i,.bars button:focus-visible i,.bars .on i{opacity:1}
+.bars button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.ends{display:flex;justify-content:space-between;color:var(--soft);font-size:13px;margin-top:8px}
+#pick{min-height:22px;margin:0 0 10px;color:var(--ink)}
+label{display:flex;gap:10px;align-items:center;margin-top:36px;font-size:15px;min-height:44px}
+input{width:20px;height:20px;accent-color:var(--sand)}
+#err{color:#eda49b}
+@media(max-width:560px){.nums{grid-template-columns:1fr 1fr}.nums div{padding:14px 0}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Portfolio visits</h1>
+  <div class="now"><b id="on">…</b><span>on your site right now</span></div>
+  <div class="nums">
+    <div><b id="d1">…</b><span>Today</span></div>
+    <div><b id="d7">…</b><span>Last 7 days</span></div>
+    <div><b id="d30">…</b><span>Last 30 days</span></div>
+    <div><b id="all">…</b><span>Lifetime</span></div>
+  </div>
+  <p id="err" role="status"></p>
+  <h2>Each day, last 30 days</h2>
+  <p id="pick"></p>
+  <div class="bars" id="bars"></div>
+  <div class="ends"><span id="from"></span><span>Today</span></div>
+  <label><input type="checkbox" id="me"> Don't count my visits from this device</label>
+  <p>One visit is one person's browser in one day, so refreshing doesn't add more. Counting started on 22 December 2026. Days follow Riyadh time.</p>
+</main>
+<script src="../track.js?v=1"></script>
+<script>
+const {get, online, day, store} = TRACK, $ = id => document.getElementById(id), fmt = v => v === null ? '–' : v.toLocaleString('en-US');
+if(store.get('trk-me') === null) store.set('trk-me','1');           // this page is Tarig's, so his device is left out
+$('me').checked = store.get('trk-me') === '1';
+$('me').onchange = e => store.set('trk-me', e.target.checked ? '1' : '0');
+const START = '20261222', days = [...Array(30)].map((_,i) => day(29-i));
+const name = d => new Date(Date.UTC(+d.slice(0,4), d.slice(4,6)-1, +d.slice(6))).toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'});
+const sum = a => a.some(v => v === null) ? null : a.reduce((x,y) => x+y, 0);
+let old = {}; try{ old = JSON.parse(store.get('trk-old')) || {}; }catch(e){}
+const wait = ms => new Promise(r => setTimeout(r, ms));
+let vals = [], sel = 29;
+function pick(i){ sel = i; $('pick').textContent = `${name(days[i])}: ${fmt(vals[i])} ${vals[i] === 1 ? 'visit' : 'visits'}`; [...$('bars').children].forEach((b,k) => b.classList.toggle('on', k === i)); }
+function draw(){
+  const max = Math.max(1, ...vals.map(v => v || 0));
+  $('bars').innerHTML = vals.map((v,i) => `<button type="button" aria-label="${name(days[i])}: ${fmt(v)} visits"><i style="height:${(v||0)/max*100}%"></i></button>`).join('');
+  [...$('bars').children].forEach((b,i) => { b.onclick = b.onmouseenter = b.onfocus = () => pick(i); }); pick(sel);
+  $('d1').textContent = fmt(vals[29]); $('d7').textContent = fmt(sum(vals.slice(-7))); $('d30').textContent = fmt(sum(vals));
+}
+async function live(){
+  if(document.hidden) return;
+  const [o,t,a] = await Promise.all([online(), get('day-'+days[29]), get('total')]);
+  $('on').textContent = fmt(o); $('all').textContent = fmt(a); if(vals.length){ vals[29] = t; draw(); }
+  $('err').textContent = [o,t,a].includes(null) ? "The counting service didn't answer just now. Trying again in 20 seconds." : '';
+}
+(async () => {
+  $('from').textContent = name(days[0]); await live();
+  const v = [];
+  for(const [i,d] of days.entries()){   // finished days never change, so they are remembered on this device
+    if(d < START) v.push(0);
+    else if(d in old) v.push(old[d]);
+    else { let n = await get('day-'+d); if(n === null){ await wait(10500); n = await get('day-'+d); } if(n !== null && i < 28) old[d] = n; v.push(n); }
+  }
+  store.set('trk-old', JSON.stringify(old)); vals = v; draw(); setInterval(live, 20000);
+  setInterval(() => { if(day() !== days[29]) location.reload(); }, 60000);
+})();
+</script>
+</body>
+</html>

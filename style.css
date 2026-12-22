@@ -511,3 +511,10 @@ html[lang=ar] .hi-chapters button::before{transform-origin:right}
   .hi-chapters button::before{top:-1px}
   .hi-chapters small{min-width:34px}
 }
+
+/* real visit counter in the hero */
+.seen{position:absolute;inset-inline:0;bottom:2.6vh;max-width:var(--wrap);margin:0 auto;padding:0 24px;display:flex;gap:8px 20px;flex-wrap:wrap;font-size:13px;line-height:1.4;color:#ddd5ca}
+.seen[hidden]{display:none}
+.seen .live::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#5fc27e;margin-inline-end:8px;animation:seen 2s infinite}
+@keyframes seen{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.seen .live::before{animation:none}}
