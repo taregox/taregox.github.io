@@ -142,7 +142,7 @@ $('#grid').innerHTML = PROJECTS.map(p => `
   <button class="card" type="button" data-id="${p.id}">
     <div class="media">
       <img src="media/${p.cover}.jpg?v=2" alt="${esc(p.client)}" loading="lazy">
-      <video src="media/${p.cover}-loop.mp4?v=2" muted loop playsinline preload="none"></video>
+      <video src="media/${p.cover}-loop.mp4?v=3" muted loop playsinline preload="none"></video>
       ${p.films.length>1?`<span class="count"><span data-l="en">${p.films.length} films</span><span data-l="ar">${p.films.length===2?'فيلمين':arNum(p.films.length)+' أفلام'}</span></span>`:''}
     </div>
     <div class="meta"><h3>${esc(p.client)}</h3><span class="tag">${bi(p.tag)}</span></div>
@@ -218,7 +218,10 @@ const near = new IntersectionObserver(es => { for(const en of es) if(en.isInters
   const v = en.target.tagName === 'VIDEO' ? en.target : en.target.querySelector('video');
   if(v && !reduce && !(navigator.connection && navigator.connection.saveData) && v.preload !== 'auto') v.preload = 'auto';
 } }, {rootMargin:'200% 0px'});
-document.querySelectorAll('.card, video.autoloop').forEach(el => near.observe(el));
+// ...but only once the hero has loaded enough to play through, so it never has to share the connection
+let heroReady = false;
+const startNear = () => { if(heroReady) return; heroReady = true; document.querySelectorAll('.card, video.autoloop').forEach(el => near.observe(el)); };
+{ const v = $('.hero-vid'); if(!v || v.readyState >= 4) startNear(); else { v.addEventListener('canplaythrough', startNear, {once:true}); addEventListener('scroll', () => { if(scrollY > innerHeight*.5) startNear(); }, {passive:true}); setTimeout(startNear, 10000); } }
 
 // ---------- nav + language ----------
 const nav = $('.nav');
@@ -599,7 +602,7 @@ mountDeck($('#deck-diriyah'), BOARDS_DIRIYAH, 'Diriyah Tea storyboard page');
   stage.innerHTML = `
     <div class="hi-clip">
       <video class="hi-full" src="media/meet-tarig.mp4?v=2" playsinline preload="none" poster="media/intro.jpg?v=2"></video>
-      <video class="hi-loop autoloop" src="media/intro-loop.mp4?v=2" poster="media/intro.jpg?v=2" muted loop playsinline preload="none" aria-hidden="true"></video>
+      <video class="hi-loop autoloop" src="media/intro-loop.mp4?v=3" poster="media/intro.jpg?v=2" muted loop playsinline preload="none" aria-hidden="true"></video>
     </div>
     <svg class="hi-lines" viewBox="0 0 ${W} ${H}" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round">
       <path d="${EYE.brow}" stroke-width="35"/>${EYE.lashes.map(d => `<path d="${d}" stroke-width="22"/>`).join('')}
