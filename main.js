@@ -229,7 +229,7 @@ $('#lang').addEventListener('click', () => setLang(document.documentElement.lang
 // ---------- clients marquee ----------
 {
   // [name, logo file in logos/ (white, traced from the brand's mark) or none]
-  const clients = [['8OZ Coffee','8oz'],['Thamania','thamania'],['Diriyah Tea','diriyah'],['Ibham Real Estate','ibham'],['Rakza','rakza'],
+  const clients = [['8OZ Coffee','8oz'],['Diriyah Tea','diriyah'],['Ibham Real Estate','ibham'],['Rakza','rakza'],
                    ['MyCorner','mycorner'],['Ball Press','ballpress'],['TNT'],['Strike','strike']];
   const row = clients.map(([n,l]) => `<span class="cl${l?'':' nologo'}">${l?`<img src="logos/${l}.svg" alt="" class="lg-${l}">`:''}<b>${n}</b></span><i></i>`).join('');
   $('#track').innerHTML = row + row + row + row;
@@ -579,3 +579,118 @@ mountDeck($('#deck-diriyah'), BOARDS_DIRIYAH, 'Diriyah Tea storyboard page');
 // deep link: taregox.github.io/#p-ballpress opens that project (used by the PDF portfolio)
 { const m = location.hash.match(/^#p-([\w-]+)/);
   if(m) setTimeout(() => openProject(m[1]), document.getElementById('intro') ? 1900 : 0); }
+
+// ---------- hello: the intro film looks out through the eye, then the lids open onto it ----------
+{
+  // [start second, title]: the six dots under the eye are the six chapters
+  const CH = [[0,{en:'Who I am, and FPRINT',ar:'من أنا، وقصة بصمة'}],[43,{en:'Ideas that sell',ar:'أفكار تبيع'}],
+    [74,{en:'From the pitch to the edit',ar:'من العرض إلى المونتاج'}],[98,{en:'Why I want a team',ar:'ليش أبغى فريق'}],
+    [138,{en:'What I enjoy most',ar:'أكثر شي أستمتع فيه'}],[176,{en:'What you get from me',ar:'وش راح أقدّم لكم'}]];
+  const stage = $('#hiStage'), list = $('#hiChapters');
+  const mmss = t => `${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}`;
+  const W = 2000, H = 1320, MID = [1128, 740];
+  stage.innerHTML = `
+    <div class="hi-clip">
+      <video class="hi-full" src="media/meet-tarig.mp4" playsinline preload="none" poster="media/intro.jpg"></video>
+      <video class="hi-loop autoloop" src="media/intro-loop.mp4" poster="media/intro.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+    </div>
+    <svg class="hi-lines" viewBox="0 0 ${W} ${H}" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round">
+      <path d="${EYE.brow}" stroke-width="35"/>${EYE.lashes.map(d => `<path d="${d}" stroke-width="22"/>`).join('')}
+      <path class="hi-low" d="${EYE.low}" stroke-width="44"/><path class="hi-lid" d="${EYE.lid}" stroke-width="60"/></g>
+      <g class="hi-play"><circle cx="1495" cy="765" r="94"/><path d="M1465 716v98l84-49z"/></g></svg>
+    <button class="hi-hit" type="button" aria-label="Play Tarig's introduction"></button>
+    ${EYE.dots.map(([x,y],i) => `<button class="hi-dot" type="button" data-ch="${i}" aria-label="${esc(CH[i][1].en)}" style="left:${x/W*100}%;top:${y/H*100}%"></button>`).join('')}
+    <button class="hi-close" type="button" aria-label="Close the film">×</button>`;
+  list.innerHTML = CH.map(([t,l],i) => `<li><button type="button" data-ch="${i}"><small>${mmss(t)}</small><span>${bi(l)}</span></button></li>`).join('');
+  const clip = stage.querySelector('.hi-clip'), lines = stage.querySelector('.hi-lines');
+  const full = stage.querySelector('.hi-full'), loop = stage.querySelector('.hi-loop');
+  io.observe(loop);
+
+  // the opening between the lids, sampled from the logo's own curves
+  const sample = (el, x0, x1, n) => {
+    const L = el.getTotalLength(), pts = [];
+    for(let i = 0; i <= 400; i++){ const p = el.getPointAtLength(L*i/400); if(p.x >= x0 && p.x <= x1) pts.push([p.x,p.y]); }
+    return pts.filter((_,i) => i % Math.ceil(pts.length/n) === 0 || i === pts.length-1);
+  };
+  const top = sample(lines.querySelector('.hi-lid'), 505, 1750, 26);
+  const low = sample(lines.querySelector('.hi-low'), 520, 1735, 26).reverse();
+  const lidY = x => { let a = top[0]; for(const b of top){ if(b[0] >= x){ const k = b[0] === a[0] ? 0 : (x-a[0])/(b[0]-a[0]); return a[1]+(b[1]-a[1])*k; } a = b; } return a[1]; };
+
+  const SMALL = [442,411,1327,747], BIG = [0,97.5,2000,1125];   // where the film sits: framed on the face, then full
+  let k = 0, shut = 0, raf = 0;
+  function draw(){
+    const z = 1 + Math.pow(k,1.6)*9;                             // the camera goes in through the eye
+    const at = ([x,y]) => `${((MID[0]+(x-MID[0])*z)/W*100).toFixed(2)}% ${((MID[1]+(y-MID[1])*z)/H*100).toFixed(2)}%`;
+    const lower = low.map(([x,y]) => [x, y + (lidY(x)-y)*shut]);
+    clip.style.clipPath = k >= 1 ? 'none' : `polygon(${[...top,...lower].map(at).join(',')})`;
+    const r = SMALL.map((v,i) => v + (BIG[i]-v)*k);
+    for(const v of [full,loop]) Object.assign(v.style,{left:r[0]/W*100+'%',top:r[1]/H*100+'%',width:r[2]/W*100+'%',height:r[3]/H*100+'%',borderRadius:(14*k)+'px'});
+    lines.style.transformOrigin = `${MID[0]/W*100}% ${MID[1]/H*100}%`;
+    lines.style.transform = `scale(${z})`;
+    lines.style.opacity = Math.max(0, 1 - k*4);
+    lines.style.visibility = k >= 1 ? 'hidden' : '';
+  }
+  function tween(ms, fn, end){
+    cancelAnimationFrame(raf); const t0 = performance.now();
+    const step = now => { const t = ms ? Math.min(1,(now-t0)/ms) : 1; fn(t < .5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2); draw(); if(t < 1) raf = requestAnimationFrame(step); else end && end(); };
+    raf = requestAnimationFrame(step);
+  }
+  draw();
+
+  let isOpen = false, parked = false, resume = false;   // parked: folded away by scrolling, waiting to reopen
+  const inFull = () => !!(document.fullscreenElement || full.webkitDisplayingFullscreen);
+  function open(i, play = true){
+    parked = false;
+    if(i != null){ const t = CH[i][0]; if(full.readyState) full.currentTime = t; else full.addEventListener('loadedmetadata', () => full.currentTime = t, {once:true}); }
+    if(play) full.play().catch(() => {});
+    if(isOpen) return;
+    isOpen = true; shut = 0; stage.classList.add('open'); full.controls = true;
+    if(full.currentTime > 0 && full.readyState > 1) stage.classList.add('live');
+    const from = k; tween(reduce ? 0 : 1150, e => k = from + (1-from)*e);
+  }
+  function close(focus = true){
+    if(!isOpen) return;
+    isOpen = false; full.pause(); full.controls = false; stage.classList.remove('open');
+    const from = k; tween(reduce ? 0 : 850, e => k = from*(1-e), () => { stage.classList.remove('live'); if(!reduce) loop.play().catch(() => {}); });
+    if(focus) stage.querySelector('.hi-hit').focus({preventScroll:true});
+  }
+  full.addEventListener('playing', () => { if(isOpen){ stage.classList.add('live'); loop.pause(); } });
+  full.addEventListener('ended', () => { if(!inFull()) close(false); });
+
+  // scroll away and it folds back into the eye; scroll back and it opens where it stopped. Full screen is left alone.
+  let share = 0, back = 0;
+  function onView(){
+    clearTimeout(back);
+    if(inFull()) return;
+    if(isOpen && share < .5){ resume = !full.paused; close(false); parked = true; }
+    else if(!isOpen && parked && share > .7) back = setTimeout(() => { if(parked && share > .7) open(null, resume); }, 220);
+  }
+  new IntersectionObserver(([e]) => { share = e.intersectionRatio; onView(); }, {threshold:[0,.25,.45,.5,.55,.7,.75,.9,1]}).observe(stage);
+  document.addEventListener('fullscreenchange', () => { if(!inFull()) setTimeout(onView, 300); });
+  // a click on the empty space around the open film closes it too
+  $('#hello').addEventListener('click', e => { if(isOpen && !e.target.closest('.hi-stage, .hi-chapters')) close(false); });
+  stage.querySelector('.hi-hit').addEventListener('click', () => open());
+  stage.querySelector('.hi-close').addEventListener('click', () => close());
+  addEventListener('keydown', e => { if(e.key === 'Escape' && isOpen && !modal.open && !inFull()) close(); });
+
+  const marks = [...list.querySelectorAll('button')], dots = [...stage.querySelectorAll('.hi-dot')];
+  [...marks,...dots].forEach(b => {
+    // Arabic reads right to left, so there the first dot is the one on the right
+    const flip = i => document.documentElement.lang === 'ar' ? CH.length-1-i : i, isDot = b.classList.contains('hi-dot');
+    const ch = () => isDot ? flip(+b.dataset.ch) : +b.dataset.ch;
+    const hot = on => { [...marks,...dots].forEach(x => x.classList.remove('hot')); if(on){ marks[ch()].classList.add('hot'); dots[flip(ch())].classList.add('hot'); } };
+    if(isDot) b.addEventListener('focus', () => b.setAttribute('aria-label', CH[ch()][1][document.documentElement.lang === 'ar' ? 'ar' : 'en']));
+    b.addEventListener('click', () => { open(ch()); const r = stage.getBoundingClientRect(); if(r.top < 0) stage.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'}); });
+    b.addEventListener('pointerenter', () => hot(true)); b.addEventListener('pointerleave', () => hot(false));
+    b.addEventListener('focus', () => hot(true)); b.addEventListener('blur', () => hot(false));
+  });
+  full.addEventListener('timeupdate', () => {
+    const t = full.currentTime;
+    marks.forEach((b,i) => { const a = CH[i][0], z = i+1 < CH.length ? CH[i+1][0] : (full.duration || a+1);
+      b.style.setProperty('--p', Math.min(1,Math.max(0,(t-a)/(z-a))).toFixed(3)); b.classList.toggle('on', isOpen && t >= a && t < z); });
+  });
+
+  // it blinks now and then, like the logo does
+  let seen = false; new IntersectionObserver(([e]) => seen = e.isIntersecting).observe(stage);
+  if(!reduce) (function idle(){ setTimeout(() => { if(seen && !isOpen && k === 0) tween(260, e => shut = e < .5 ? e*2 : (1-e)*2, () => { shut = 0; draw(); }); idle(); }, 3200 + Math.random()*3500); })();
+}
