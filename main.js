@@ -212,6 +212,13 @@ const io = new IntersectionObserver(entries => {
   }
 }, {threshold:.5});
 document.querySelectorAll('.card, video.autoloop').forEach(el => io.observe(el));
+// HD previews are heavier: start loading each one about two screens before it is reached
+const near = new IntersectionObserver(es => { for(const en of es) if(en.isIntersecting){
+  near.unobserve(en.target);
+  const v = en.target.tagName === 'VIDEO' ? en.target : en.target.querySelector('video');
+  if(v && !reduce && !(navigator.connection && navigator.connection.saveData) && v.preload !== 'auto') v.preload = 'auto';
+} }, {rootMargin:'200% 0px'});
+document.querySelectorAll('.card, video.autoloop').forEach(el => near.observe(el));
 
 // ---------- nav + language ----------
 const nav = $('.nav');
