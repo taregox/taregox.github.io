@@ -141,8 +141,8 @@ $('#steps').innerHTML = STEPS.map(([t,d],i) =>
 $('#grid').innerHTML = PROJECTS.map(p => `
   <button class="card" type="button" data-id="${p.id}">
     <div class="media">
-      <img src="media/${p.cover}.jpg" alt="${esc(p.client)}" loading="lazy">
-      <video src="media/${p.cover}-loop.mp4" muted loop playsinline preload="none"></video>
+      <img src="media/${p.cover}.jpg?v=2" alt="${esc(p.client)}" loading="lazy">
+      <video src="media/${p.cover}-loop.mp4?v=2" muted loop playsinline preload="none"></video>
       ${p.films.length>1?`<span class="count"><span data-l="en">${p.films.length} films</span><span data-l="ar">${p.films.length===2?'فيلمين':arNum(p.films.length)+' أفلام'}</span></span>`:''}
     </div>
     <div class="meta"><h3>${esc(p.client)}</h3><span class="tag">${bi(p.tag)}</span></div>
@@ -158,7 +158,7 @@ function openProject(id){
     <div class="m-head"><h3>${esc(p.client)}</h3><p>${bi(p.tag)}</p></div>
     <div class="m-films">${p.films.map(([f,r,c]) => `
       <figure class="${r==='v'?'v':''}">
-        <video src="media/${f}.mp4" poster="media/${f}.jpg" controls playsinline preload="none"></video>
+        <video src="media/${f}.mp4?v=2" poster="media/${f}.jpg?v=2" controls playsinline preload="none"></video>
         <figcaption>${bi(c)}</figcaption>
       </figure>`).join('')}</div>
     <div class="m-text">
@@ -168,13 +168,13 @@ function openProject(id){
     </div>
     ${p.bvs?bvsHTML(p.bvs.intro):''}
     ${p.boards?`<h4 class="sub" style="margin:36px 0 14px">${bi({en:'Storyboard sketches',ar:'رسومات الستوري بورد'})}</h4>
-      <div class="boards tall">${p.boards.map(b=>`<button type="button" data-zoom="boards/${b}.jpg"><img src="boards/${b}.jpg" alt="Storyboard sketch" loading="lazy"></button>`).join('')}</div>`:''}`;
+      <div class="boards tall">${p.boards.map(b=>`<button type="button" data-zoom="boards/${b}.jpg?v=2"><img src="boards/${b}.jpg?v=2" alt="Storyboard sketch" loading="lazy"></button>`).join('')}</div>`:''}`;
   modal.showModal();
   body.scrollTop = 0;
   if(p.bvs) mountBVS(body.querySelector('.bvs'), p.bvs.scenes, p.bvs.dir);
 }
 function openFilm(f, ratio){
-  body.innerHTML = `<div class="m-films"><figure class="${ratio==='v'?'v':''}"><video src="media/${esc(f)}.mp4" poster="media/${esc(f)}.jpg" controls autoplay playsinline></video></figure></div>`;
+  body.innerHTML = `<div class="m-films"><figure class="${ratio==='v'?'v':''}"><video src="media/${esc(f)}.mp4?v=2" poster="media/${esc(f)}.jpg?v=2" controls autoplay playsinline></video></figure></div>`;
   if(!modal.open) modal.showModal();
 }
 function openZoom(src){
@@ -429,8 +429,8 @@ function mountBVS(root, scenes, dir){
     if(i === cur) return; cur = i; sceneStart = performance.now();
     list.querySelectorAll('.bvs-item').forEach((b,k) => { b.classList.toggle('on', k===i); b.setAttribute('aria-selected', k===i); });
     const f = `${dir}/${scenes[i].f}`;
-    vShot.poster = `${f}-shot.jpg`; vBoard.poster = `${f}-board.jpg`;
-    vShot.src = `${f}-shot.mp4`; vBoard.src = `${f}-board.mp4`;
+    vShot.poster = `${f}-shot.jpg?v=2`; vBoard.poster = `${f}-board.jpg?v=2`;
+    vShot.src = `${f}-shot.mp4?v=2`; vBoard.src = `${f}-board.mp4?v=2`;
     tc.innerHTML = `${bi({en:'Film',ar:'الفيلم'})} ${scenes[i].tc}`;
     if(visible && !reduce){ vShot.play().catch(()=>{}); vBoard.play().catch(()=>{}); }
   }
@@ -502,7 +502,7 @@ function mountDeck(root, pages, alt){
       </div>
     </div>
     <div class="deck-stage">
-      <div class="deck-stack">${pages.map((p,i) => `<button type="button" class="dk" data-i="${i}" aria-label="${alt} ${i+1}"><img src="boards/${p}.jpg" alt="" loading="lazy" draggable="false"></button>`).join('')}</div>
+      <div class="deck-stack">${pages.map((p,i) => `<button type="button" class="dk" data-i="${i}" aria-label="${alt} ${i+1}"><img src="boards/${p}.jpg?v=2" alt="" loading="lazy" draggable="false"></button>`).join('')}</div>
       <div class="deck-ctrl">
         <button type="button" class="dk-prev" aria-label="Previous">‹</button>
         <div class="dk-dots">${pages.map((_,i) => `<button type="button" data-go="${i}" aria-label="${i+1}"></button>`).join('')}</div>
@@ -510,7 +510,7 @@ function mountDeck(root, pages, alt){
         <button type="button" class="dk-next" aria-label="Next">›</button>
       </div>
     </div>
-    <div class="boards deck-all" hidden>${pages.map(p => `<button type="button" data-zoom="boards/${p}.jpg"><img src="boards/${p}.jpg" alt="${alt}" loading="lazy"></button>`).join('')}</div>`;
+    <div class="boards deck-all" hidden>${pages.map(p => `<button type="button" data-zoom="boards/${p}.jpg?v=2"><img src="boards/${p}.jpg?v=2" alt="${alt}" loading="lazy"></button>`).join('')}</div>`;
   const stage = root.querySelector('.deck-stage'), all = root.querySelector('.deck-all'), stack = root.querySelector('.deck-stack');
   const cards = [...root.querySelectorAll('.dk')], dots = [...root.querySelectorAll('[data-go]')];
   let front = 0, busy = false, userAt = 0, visible = false, last = performance.now();
@@ -591,8 +591,8 @@ mountDeck($('#deck-diriyah'), BOARDS_DIRIYAH, 'Diriyah Tea storyboard page');
   const W = 2000, H = 1320, MID = [1128, 740];
   stage.innerHTML = `
     <div class="hi-clip">
-      <video class="hi-full" src="media/meet-tarig.mp4" playsinline preload="none" poster="media/intro.jpg"></video>
-      <video class="hi-loop autoloop" src="media/intro-loop.mp4" poster="media/intro.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+      <video class="hi-full" src="media/meet-tarig.mp4?v=2" playsinline preload="none" poster="media/intro.jpg?v=2"></video>
+      <video class="hi-loop autoloop" src="media/intro-loop.mp4?v=2" poster="media/intro.jpg?v=2" muted loop playsinline preload="none" aria-hidden="true"></video>
     </div>
     <svg class="hi-lines" viewBox="0 0 ${W} ${H}" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round">
       <path d="${EYE.brow}" stroke-width="35"/>${EYE.lashes.map(d => `<path d="${d}" stroke-width="22"/>`).join('')}
