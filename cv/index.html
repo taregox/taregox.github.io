@@ -19,11 +19,13 @@
 <meta property="og:image:alt" content="Tarig's eye logo">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://taregox.github.io/og-eye.png?v=1">
+<meta name="theme-color" content="#0f0d0b">
+<script src="../theme.js?v=1"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0f0d0b;--bg2:#181512;--ink:#f3ede4;--soft:#a89f93;--line:#2c2722;--red:#c8392e;--sand:#d9b98a}
+:root{color-scheme:dark;--bg:#0f0d0b;--bg2:#181512;--ink:#f3ede4;--soft:#a89f93;--line:#2c2722;--sand:#d9b98a;--text:#ddd5ca;--on-sand:#16130f;--line2:#4a4239;--red:#c8392e}
 *{box-sizing:border-box}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.6 "Readex Pro",system-ui,sans-serif;overflow-x:clip}
@@ -36,8 +38,8 @@ a{color:inherit}
 .top .act{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 .btn{font:500 14px "Readex Pro",sans-serif;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:20px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;text-decoration:none;transition:border-color .25s,color .25s}
 .btn:hover,.btn:focus-visible{border-color:var(--sand);color:var(--sand)}
-.btn.pri{background:var(--sand);border-color:var(--sand);color:#15120f}
-.btn.pri:hover{background:#e6cda5;color:#15120f}
+.btn.pri{background:var(--sand);border-color:var(--sand);color:var(--on-sand)}
+.btn.pri:hover{background:color-mix(in srgb,var(--sand) 86%,var(--ink));color:var(--on-sand)}
 .btn svg{width:16px;height:16px}
 
 .cv{max-width:880px;margin:0 auto;padding:64px 24px 96px}
@@ -51,7 +53,7 @@ h1{font-size:clamp(40px,7vw,72px);line-height:1;margin:0;font-weight:700}
 .contact a:hover{color:var(--sand);border-color:var(--sand)}
 .contact bdi{direction:ltr}
 
-.sum{font-size:clamp(17px,1.9vw,20px);color:#ddd5ca;margin:36px 0 0;max-width:62ch}
+.sum{font-size:clamp(17px,1.9vw,20px);color:var(--text);margin:36px 0 0;max-width:62ch}
 
 .stats{display:grid;grid-template-columns:repeat(4,1fr);margin:40px 0 0;border-block:1px solid var(--line)}
 .stats div{padding:22px 18px 22px 0;color:var(--soft);font-size:13px;line-height:1.45}
@@ -73,7 +75,7 @@ html[lang=ar] h2{letter-spacing:0;font-size:16px}
 .job h3{font-size:19px;margin:0;line-height:1.35}
 .job .meta{color:var(--soft);font-size:14px;margin:4px 0 10px}
 .job .meta b{color:var(--sand);font-weight:500}
-.job ul{margin:0;padding-inline-start:18px;color:#ddd5ca}
+.job ul{margin:0;padding-inline-start:18px;color:var(--text)}
 .job li{margin:0 0 6px}
 .job li::marker{color:var(--sand)}
 .clients{font-size:14px;color:var(--soft);margin-top:10px}
@@ -81,10 +83,10 @@ html[lang=ar] h2{letter-spacing:0;font-size:16px}
 .skills{display:grid;grid-template-columns:repeat(2,1fr);gap:28px 48px}
 .skills h4{margin:0 0 10px;font-size:15px;font-weight:500}
 .tags{display:flex;flex-wrap:wrap;gap:8px}
-.tags span{font-size:13px;padding:5px 12px;border:1px solid var(--line);border-radius:999px;color:#ddd5ca;line-height:1.5}
+.tags span{font-size:13px;padding:5px 12px;border:1px solid var(--line);border-radius:999px;color:var(--text);line-height:1.5}
 
 .edu{display:grid;grid-template-columns:1fr 1fr;gap:28px 48px}
-.edu p{margin:0;color:#ddd5ca}
+.edu p{margin:0;color:var(--text)}
 .edu .s{color:var(--soft);font-size:14px;margin-top:4px}
 .foot{margin-top:72px;padding-top:24px;border-top:1px solid var(--line);color:var(--soft);font-size:14px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .foot a{color:var(--sand)}
@@ -98,12 +100,22 @@ html[lang=ar] h2{letter-spacing:0;font-size:16px}
   html[lang=ar] .stats div:nth-child(3){padding-inline-start:0}
   .skills,.edu{grid-template-columns:1fr}
   .top{padding:12px 16px}
-  .top .act .btn:not(.pri):not(#lang){display:none}
+  .top .act .btn:not(.pri):not(#lang):not(#theme){display:none}
 }
+
+/* light / dark */
+.theme svg{width:20px;height:20px;display:block}
+.theme .moon{display:none}
+html[data-theme=light] .theme .moon{display:block}html[data-theme=light] .theme .sun{display:none}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-new(root){z-index:2}
+.theming *,.theming *::before,.theming *::after{transition:none!important}
+.btn.theme{width:40px;padding:0;justify-content:center}
+@media screen{html[data-theme=light]{color-scheme:light;--bg:#f7f4ee;--bg2:#ece6db;--ink:#14110e;--soft:#655d53;--line:#d9d1c4;--sand:#815a2b;--text:#3a342d;--on-sand:#fff;--line2:#b3a896}html[data-theme=light] :is(.top a.back img,.head img){filter:invert(1)}}
 
 @media print{
   @page{size:A4;margin:14mm}
-  :root{--bg:#fff;--ink:#111;--soft:#555;--line:#ccc;--sand:#8a6a3a}
+  :root{--bg:#fff;--ink:#111;--soft:#555;--text:#222;color-scheme:light;--line:#ccc;--sand:#8a6a3a}
   body{font-size:12px}
   .top,.foot .no-print{display:none}
   .cv{padding:0;max-width:none}
@@ -119,6 +131,7 @@ html[lang=ar] h2{letter-spacing:0;font-size:16px}
 <header class="top">
   <a class="back" href="../"><img src="../logo-white.svg" alt=""><span data-l="en">← Portfolio</span><span data-l="ar">→ الأعمال</span></a>
   <div class="act">
+    <button class="btn theme" id="theme" type="button" aria-label="Switch to light mode"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="sun" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3L7 7M17 17l1.7 1.7M18.7 5.3L17 7M7 17l-1.7 1.7"/></g><path class="moon" d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z" fill="currentColor"/></svg></button>
     <button class="btn" id="lang" type="button"><span data-l="en">عربي</span><span data-l="ar">English</span></button>
     <a class="btn pri" href="Tarig-Ali-CV-EN.pdf" download data-l="en"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>Download PDF</a>
     <a class="btn pri" href="Tarig-Ali-CV-AR.pdf" download data-l="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>تحميل PDF</a>
